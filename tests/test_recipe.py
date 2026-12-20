@@ -8,7 +8,7 @@ import torch
 
 import train
 
-MODELS = ('pid_unet', 'pid_unet_v2_hardgate', 'pid_hardgate_ablation_fixed_gains',
+MODELS = ('polyppid_v2', 'pid_unet', 'pid_unet_v2_hardgate', 'pid_hardgate_ablation_fixed_gains',
           'pranet', 'pidnet_s', 'unet')
 
 
