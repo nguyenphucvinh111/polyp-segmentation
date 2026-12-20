@@ -6,6 +6,16 @@ At each decoder stage, with detail features p and accumulated context i:
     D = two-scale signed high-pass of p, weighted by the predicted boundary
 The three terms are normalised separately, then combined with image-adaptive gains that sum to 3.
 Decoding stops at stride 4. Outputs run from coarse to fine; the last one is the prediction.
+
+Ablations (encoder, boundary branch, boundary loss and training recipe stay the same):
+    polyppid_v2_unet      fusion by concatenation and convolution instead of P, I, D
+    polyppid_v2_fixed     all gains fixed to 1
+    polyppid_v2_no_p      without P
+    polyppid_v2_no_i      without I and without the residual context path
+    polyppid_v2_no_d      without D
+    polyppid_v2_no_bgate  D is not weighted by the boundary map
+    polyppid_v2_scratch   full model, encoder initialised at random
+When a term is removed, the gains of the remaining n terms sum to n.
 """
 
 import torch
@@ -50,39 +60,63 @@ class ContextBlock(nn.Module):
 
 
 class PIDFusion(nn.Module):
-    def __init__(self, c):
+    """``terms`` lists the active terms; the defaults give the full model."""
+
+    def __init__(self, c, terms='pid', adaptive=True, boundary_gate=True):
         super().__init__()
-        self.norms = nn.ModuleList([nn.GroupNorm(1, c) for _ in range(3)])
-        self.gains = nn.Sequential(nn.Linear(3 * c, 16), nn.ReLU(inplace=True), nn.Linear(16, 3))
-        nn.init.zeros_(self.gains[2].weight)      # training starts from equal gains
-        nn.init.zeros_(self.gains[2].bias)
+        self.terms, self.boundary_gate = terms, boundary_gate
+        self.norms = nn.ModuleList([nn.GroupNorm(1, c) for _ in terms])
+        self.gains = None
+        if adaptive:
+            self.gains = nn.Sequential(nn.Linear(len(terms) * c, 16), nn.ReLU(inplace=True),
+                                       nn.Linear(16, len(terms)))
+            nn.init.zeros_(self.gains[2].weight)      # training starts from equal gains
+            nn.init.zeros_(self.gains[2].bias)
         self.fuse = nn.Sequential(separable(c, c), separable(c, c))
 
     def forward(self, p, i, coarse, boundary):
         size = p.shape[2:]
         i = resize(i, size)
-        error = p - i
-        fine = p - F.avg_pool2d(p, 3, 1, 1, count_include_pad=False)
-        mid = F.avg_pool2d(p, 3, 1, 1, count_include_pad=False) - F.avg_pool2d(p, 7, 1, 3, count_include_pad=False)
-        change = fine + mid
-        stats = torch.cat([t.abs().mean((2, 3)) for t in (error, i, change)], dim=1)
-        k = 3 * self.gains(stats).softmax(dim=1)
-        terms = (self.norms[0](error * (.5 + resize(coarse, size).sigmoid())),
-                 self.norms[1](i),
-                 self.norms[2](change * resize(boundary, size).sigmoid()))
-        return i + self.fuse(sum(k[:, n, None, None, None] * t for n, t in enumerate(terms)))
+        raw, weighted = {'i': i}, {'i': i}
+        if 'p' in self.terms:
+            raw['p'] = p - i
+            weighted['p'] = raw['p'] * (.5 + resize(coarse, size).sigmoid())
+        if 'd' in self.terms:
+            local = F.avg_pool2d(p, 3, 1, 1, count_include_pad=False)
+            raw['d'] = (p - local) + (local - F.avg_pool2d(p, 7, 1, 3, count_include_pad=False))
+            weighted['d'] = raw['d'] * resize(boundary, size).sigmoid() if self.boundary_gate else raw['d']
+        terms = [norm(weighted[t]) for norm, t in zip(self.norms, self.terms)]
+        if self.gains is None:
+            mixed = sum(terms)
+        else:
+            stats = torch.cat([raw[t].abs().mean((2, 3)) for t in self.terms], dim=1)
+            k = len(terms) * self.gains(stats).softmax(dim=1)
+            mixed = sum(k[:, n, None, None, None] * t for n, t in enumerate(terms))
+        out = self.fuse(mixed)
+        return i + out if 'i' in self.terms else out
+
+
+class ConcatFusion(nn.Module):
+    """U-Net style fusion used as the decoder baseline."""
+
+    def __init__(self, c):
+        super().__init__()
+        self.fuse = nn.Sequential(separable(2 * c, c), separable(c, c))
+
+    def forward(self, p, i, coarse, boundary):
+        return self.fuse(torch.cat([p, resize(i, p.shape[2:])], dim=1))
 
 
 @register_model('polyppid_v2')
 class PolypPIDV2(nn.Module):
-    def __init__(self, c=64, pretrained=True):
+    def __init__(self, c=64, pretrained=True, fusion=PIDFusion, **fusion_args):
         super().__init__()
         weights = MobileNet_V2_Weights.IMAGENET1K_V2 if pretrained else None
         self.encoder = mobilenet_v2(weights=weights).features[:15]
         self.lateral = nn.ModuleList([conv_bn(ch, c) for ch in SKIP_CHANNELS])
         self.context = ContextBlock(DEEP_CHANNELS, c)
         self.boundary = nn.Sequential(separable(2 * c, c // 2), nn.Conv2d(c // 2, 1, 1))
-        self.stages = nn.ModuleList([PIDFusion(c) for _ in SKIPS])      # strides 4, 8, 16
+        self.stages = nn.ModuleList([fusion(c, **fusion_args) for _ in SKIPS])      # strides 4, 8, 16
         self.heads = nn.ModuleList([nn.Conv2d(c, 1, 1) for _ in range(4)])   # strides 4, 8, 16, 32
 
     def forward(self, x, return_aux=False):
@@ -101,3 +135,24 @@ class PolypPIDV2(nn.Module):
             outputs.append(self.heads[n](i))
         outputs = tuple(resize(o, size) for o in outputs)
         return (outputs, boundary) if return_aux else outputs
+
+
+ABLATIONS = {
+    'unet': dict(fusion=ConcatFusion),
+    'fixed': dict(adaptive=False),
+    'no_p': dict(terms='id'),
+    'no_i': dict(terms='pd'),
+    'no_d': dict(terms='pi'),
+    'no_bgate': dict(boundary_gate=False),
+    'scratch': dict(pretrained=False),
+}
+
+
+def _register(name, options):
+    def build(**overrides):
+        return PolypPIDV2(**{**options, **overrides})
+    register_model(f'polyppid_v2_{name}')(build)
+
+
+for _name, _options in ABLATIONS.items():
+    _register(_name, _options)

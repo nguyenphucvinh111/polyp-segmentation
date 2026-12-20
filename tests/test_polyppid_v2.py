@@ -5,7 +5,7 @@ from torchvision.models import MobileNet_V2_Weights, mobilenet_v2
 
 from models import get_model
 from models._pid_family import PID_V2_MODELS
-from models.polyppid_v2 import PolypPIDV2
+from models.polyppid_v2 import ABLATIONS, ConcatFusion, PolypPIDV2
 
 
 class PolypPIDV2Test(unittest.TestCase):
@@ -35,6 +35,24 @@ class PolypPIDV2Test(unittest.TestCase):
             plain, (aux, _) = model(x), model(x, return_aux=True)
         self.assertEqual(len(plain), 4)
         self.assertTrue(torch.equal(plain[-1], aux[-1]))
+
+    def test_ablations(self):
+        x = torch.randn(2, 3, 256, 256)
+        for name, options in ABLATIONS.items():
+            with self.subTest(name):
+                self.assertIn(f'polyppid_v2_{name}', PID_V2_MODELS)
+                model = PolypPIDV2(**{**options, 'pretrained': False}).train()
+                self.assertLess(sum(p.numel() for p in model.parameters()), 1_000_000)
+                outputs, boundary = model(x, return_aux=True)
+                (sum(o.square().mean() for o in outputs) + boundary.square().mean()).backward()
+                self.assertEqual([n for n, p in model.named_parameters() if p.grad is None], [])
+
+    def test_ablations_are_registered_as_described(self):
+        stage = {name: get_model(f'polyppid_v2_{name}').stages[0] for name in ABLATIONS if name != 'scratch'}
+        self.assertIsInstance(stage['unet'], ConcatFusion)
+        self.assertIsNone(stage['fixed'].gains)
+        self.assertEqual([stage[n].terms for n in ('no_p', 'no_i', 'no_d')], ['id', 'pd', 'pi'])
+        self.assertFalse(stage['no_bgate'].boundary_gate)
 
 
 if __name__ == '__main__':
