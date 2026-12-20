@@ -68,6 +68,7 @@ def train_command(args, variant, seed, resume=None):
     command = [sys.executable, '-u', str(REPO / 'train.py'),
                '--model', MODEL_NAMES[variant], '--seeds', str(seed),
                '--run_name', run_tag(variant, seed), '--loss', PROTOCOL['loss'],
+               '--recipe', 'pid',
                '--epochs', str(args.epochs), '--batchsize', str(args.batchsize),
                '--lr', str(PROTOCOL['lr']), '--weight_decay', str(PROTOCOL['weight_decay']),
                '--scheduler', PROTOCOL['scheduler'], '--warmup_epochs', '5',

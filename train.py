@@ -10,7 +10,13 @@ Usage:
     python train.py --model pid_unet --seeds 42 --multiseed
     python train.py --model pid_unet --seeds 42 3407 1234 --multiseed
 
-Hyperparameter settings reproducing each paper exactly:
+    # Earlier PID-UNet recipe (AdamW 3e-4, warm-up + cosine, no copy-paste):
+    python train.py --model pid_unet --recipe pid --seed 42
+
+Every model uses the baseline recipe below unless --recipe pid is given.
+Boundary supervision belongs to the PID architectures and is kept in both recipes.
+
+Baseline recipe:
     Epochs: 100  (PraNet paper: 20; Polyp-PVT Table II: 100; we default 100)
     Initial Learning Rate: 1e-4
     Optimizer: Adam for PraNet/SANet/HarDNet-MSEG/UNet variants
@@ -84,6 +90,22 @@ def parse_seeds(args) -> list[int]:
         return [args.seed]
 
 
+def resolve_recipe(args):
+    """Fill learning rate and scheduler from the recipe; explicit flags win."""
+    pid = args.recipe == 'pid'
+    args.lr = args.lr if args.lr is not None else (3e-4 if pid else 1e-4)
+    args.scheduler = args.scheduler or ('cosine' if pid else 'step')
+    return args
+
+
+def build_optimizer(args, model):
+    """The recipe, not the model family, selects the optimizer (Polyp-PVT keeps its published AdamW)."""
+    if getattr(args, 'recipe', 'baseline') == 'pid' or args.model.lower() == 'polyp_pvt':
+        optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=args.weight_decay)
+        return optimizer, f"AdamW (weight_decay={args.weight_decay})"
+    return torch.optim.Adam(model.parameters(), lr=args.lr), "Adam"
+
+
 def train_single_run(args, seed: int, run_name: str = None) -> dict:
     """Train a model for a specific seed."""
     set_seed(seed)
@@ -99,6 +121,7 @@ def train_single_run(args, seed: int, run_name: str = None) -> dict:
     print(f"Model: {args.model} | Loss: {args.loss} | Seed: {seed} | Device: {device}")
     ms_info = "Single-scale 352x352" if args.fast else ("Legacy 3-pass [0.75, 1.0, 1.25]" if getattr(args, 'legacy_multiscale', False) else "Stochastic Multi-scale [0.75, 1.0, 1.25] (Fast)")
     print(f"Resolution: {args.trainsize}x{args.trainsize} ({ms_info})")
+    print(f"Recipe: {getattr(args, 'recipe', 'baseline')} | Scheduler: {getattr(args, 'scheduler', 'step')}")
     print(f"LR: {args.lr} | Epochs: {args.epochs} | Batch: {args.batchsize}")
     print(f"Output Tag: {tag}")
     print(f"Output Root: {log_root.parent}")
@@ -133,8 +156,9 @@ def train_single_run(args, seed: int, run_name: str = None) -> dict:
     val_ids, train_ids = indices[:nval], indices[nval:]
     train_ds = train_loader.dataset
     val_ds = PolypDataset(train_img_dir, train_gt_dir, args.trainsize, is_train=False)
-    if args.model in PID_V2_MODELS:
+    if getattr(args, 'recipe', 'baseline') == 'pid':
         train_ds.aug.copypaste_prob = 0
+    print(f"[Data] Copy-paste probability: {train_ds.aug.copypaste_prob}")
     train_loader = DataLoader(Subset(train_ds, train_ids), batch_size=args.batchsize,
                               shuffle=True, num_workers=num_workers, pin_memory=True,
                               # v2 has no BN after global pooling and historically
@@ -154,14 +178,7 @@ def train_single_run(args, seed: int, run_name: str = None) -> dict:
     model = get_model(args.model)
     loss_fn = get_loss(args.loss)
 
-    # Per-paper optimizer dispatch
-    _ADAMW_MODELS = PID_V2_MODELS | {'polyp_pvt'}
-    if args.model.lower() in _ADAMW_MODELS:
-        optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=args.weight_decay)
-        opt_name = f"AdamW (weight_decay={args.weight_decay})"
-    else:
-        optimizer = torch.optim.Adam(model.parameters(), lr=args.lr)
-        opt_name = "Adam"
+    optimizer, opt_name = build_optimizer(args, model)
 
     # 4. Logger, Checkpointer, and Evaluator
     logger = Logger(log_dir=log_root, model_name=tag)
@@ -236,6 +253,9 @@ def main():
     parser.add_argument('--run_name', type=str, default=None, help='Separate experiment output directory name')
     parser.add_argument('--output_root', type=str, default='.',
                         help='Root for logs/snapshots/results; use a mounted Drive path for persistent Colab output')
+    parser.add_argument('--recipe', choices=['baseline', 'pid'], default='baseline',
+                        help='baseline: Adam 1e-4, /10 every 50 epochs, copy-paste 0.35 (all models); '
+                             'pid: AdamW 3e-4, 5-epoch warm-up + cosine, no copy-paste')
     parser.add_argument('--lr', type=float, default=None)
     parser.add_argument('--weight_decay', type=float, default=1e-4)
     parser.add_argument('--scheduler', choices=['step', 'cosine'], default=None)
@@ -270,9 +290,8 @@ def main():
     if args.run_name and (args.run_name in {'.', '..'} or any(c in args.run_name for c in '/\\')):
         parser.error('--run_name must be a directory name, not a path')
 
+    resolve_recipe(args)
     # Enforce Fixed PraNet Hyperparameters
-    args.lr = args.lr if args.lr is not None else (3e-4 if args.model in PID_V2_MODELS else 1e-4)
-    args.scheduler = args.scheduler or ('cosine' if args.model in PID_V2_MODELS else 'step')
     args.trainsize = 352
     args.clip = 0.5
     args.decay_rate = 0.1
