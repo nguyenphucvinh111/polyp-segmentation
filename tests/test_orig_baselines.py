@@ -1,4 +1,4 @@
-"""The baselines rebuilt from their official code or paper (``*_orig``).
+"""The baselines rebuilt from their official code or paper (``*_orig``, ``mkunet``, ``tinyunet``).
 
 Each one is checked against the numbers its paper prints, and against the conventions of
 the trainer: one logit map at input size in evaluation, and in training, a list whose
@@ -22,6 +22,13 @@ from models.edanet_orig import EDANetOrig  # noqa: E402
 from models.enet_orig import ENetOrig  # noqa: E402
 from models.nanonet_orig import NanoNetOrig  # noqa: E402
 from models.pidnet_s_orig import PIDNetSOrig  # noqa: E402
+from models.mkunet import MK_UNet, CHANNELS as MK_CHANNELS  # noqa: E402
+from models.tinyunet import TinyUNet  # noqa: E402
+
+try:
+    import thop    # the counter the official MK-UNet and TinyU-Net scripts use
+except ImportError:    # pragma: no cover
+    thop = None
 
 # name: (trainable parameters with one class, outputs in training)
 ORIGINALS = {
@@ -33,6 +40,8 @@ ORIGINALS = {
     'nanonet_b_orig': (128_321, 1),
     'nanonet_c_orig': (34_073, 1),
     'egeunet_orig': (53_374, 6),
+    'mkunet': (315_566, 1),
+    'tinyunet': (481_105, 1),
 }
 
 # Parameters that the official code creates but never uses; they are kept so that the
@@ -41,6 +50,8 @@ UNUSED = {
     # A strided EESP with down_method='avg' returns before its PReLU (segmentation/cnn/Model.py).
     'espnetv2_orig': ['net.level2_0.eesp.module_act.weight', 'net.level3_0.eesp.module_act.weight',
                       'net.level4_0.eesp.module_act.weight'],
+    # The side heads are run but their maps are not returned (``return [p4]  #[p4, p3, p2, p1]``).
+    'mkunet': ['out1.weight', 'out1.bias', 'out2.weight', 'out2.bias', 'out3.weight', 'out3.bias'],
 }
 
 
@@ -72,6 +83,20 @@ class PaperNumbersTest(unittest.TestCase):
         self.assertEqual(round(count(PIDNetSOrig(19, aux_head=False)) / 1e6, 1), 7.6)
         self.assertAlmostEqual(count(EDANetOrig(19)) / 1e6, 0.68, delta=0.01)
         self.assertAlmostEqual(count(ENetOrig(19)) / 1e6, 0.37, delta=0.01)
+
+    def test_mkunet_widths_round_to_the_published_ones(self):
+        for key, paper in (('T', 0.027), ('S', 0.093), ('base', 0.316), ('M', 1.15), ('L', 3.76)):
+            with self.subTest(key):
+                digits = 2 if paper >= 1 else 3
+                self.assertEqual(round(count(MK_UNet(1, 3, channels=MK_CHANNELS[key])) / 1e6, digits), paper)
+
+    def test_tinyunet_matches_the_paper(self):
+        # The paper's ISIC2018 network has two classes: 0.48M parameters and 3.33 GFLOPs at 256x256.
+        model = TinyUNet(num_classes=2)
+        self.assertEqual(round(count(model) / 1e6, 2), 0.48)
+        if thop is not None:
+            macs = thop.profile(model.eval(), inputs=(torch.zeros(1, 3, 256, 256),), verbose=False)[0]
+            self.assertEqual(round(2 * macs / 1e9, 2), 3.33)    # the official script reports 2 x MACs
 
     def test_compute_matches_the_papers(self):
         self.assertAlmostEqual(gmac(get_model('egeunet_orig'), 256, 256), 0.072, delta=0.001)

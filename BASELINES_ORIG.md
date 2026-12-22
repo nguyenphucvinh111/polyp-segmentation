@@ -93,3 +93,39 @@ Các test kiểm tra:
 - đầu ra và gradient ở ba kích thước train 256, 352 và 448;
 - đầu ra lúc đánh giá trùng với đầu ra cuối lúc train;
 - không tải trọng số pretrain.
+
+## 7. Hai baseline mới: MK-UNet và TinyU-Net
+
+Cả hai đều viết lại từ code chính thức, giữ nguyên kiến trúc, tên module và cách khởi tạo. Những chỗ thay đổi được ghi trong
+docstring của từng file. Cả hai đều không dùng pretrain, giống bản gốc.
+
+| Tên | Bài báo | Code gốc | Kiểm tra với bài báo |
+|---|---|---|---|
+| `mkunet` | MK-UNet, ICCV 2025 Workshops (CVAMD), arXiv 2509.18493 | SLDGroup/MK-UNet, `mkunet_network.py`, BSD-3 | 315.566 tham số (bài: 0,316M). Các độ rộng khác: T 27.384 (0,027M), S 93.050 (0,093M), M 1.150.166 (1,15M), L 3.758.118 (3,76M). Ở 256×256, thop đếm 0,328 GMac, chỉ đếm tích chập được 0,278; bài ghi 0,314 GFLOPs |
+| `tinyunet` | TinyU-Net, MICCAI 2024, LNCS 15009 | ChenJunren-Lab/TinyU-Net, `TinyU-Net.py`, MIT | 481.170 tham số với 2 lớp (bài: 0,48M); 481.105 với 1 lớp. Ở 256×256: 2 × 1,663 GMac (thop) = 3,33 GFLOPs, đúng bằng Bảng 1 |
+
+Đo bằng bộ đo của repo (thop ở 352): `mkunet` 0,32M tham số, 0,62 GMac; `tinyunet` 0,48M tham số, 3,14 GMac.
+
+**Đặc điểm của code gốc được giữ nguyên:**
+- MK-UNet tính cả ba đầu phụ `out1`–`out3` nhưng chỉ trả về bản đồ cuối (`return [p4]`). Ba đầu này vẫn được giữ vì chúng nằm trong
+  số tham số và FLOPs đã công bố, nhưng không nhận gradient. Mạng chỉ có một đầu ra, cả khi train lẫn khi đánh giá.
+- TinyU-Net: nhánh tắt của khối CMRF chỉ bật khi số kênh vào bằng số kênh ra, điều không bao giờ xảy ra trong mạng này. Phóng to
+  dùng bicubic. Code gốc mặc định 2 lớp với softmax; ở đây dùng 1 bản đồ logit để train bằng `structure_loss` như mọi model khác.
+
+**Cách train gốc (để ghi vào phụ lục):**
+
+| Mạng | Optimizer, lr | Lịch lr | Epoch | Batch | Ảnh | Loss |
+|---|---|---|---|---|---|---|
+| MK-UNet, code `train_polyp.py` | AdamW 5e-4, weight decay 1e-4 | cosine xuống 1e-6 | 200 | 8 | 352, {0,75; 1; 1,25}, cắt gradient 0,5 | structure_loss |
+| MK-UNet, bài báo | AdamW 1e-4 | không rõ | 200 | 16 | 352 | wBCE + wIoU |
+| TinyU-Net, bài báo | Adam 1e-4 | cosine xuống 1e-6 | không rõ | không rõ | 256 | CE + Dice |
+
+Với MK-UNet, lr trong code (5e-4) khác lr ghi trong bài (1e-4); chú thích trong code ghi "0.0005 for CosineAnnealingLR and 0.0001
+for no scheduler".
+
+**Lệnh train (cùng công thức baseline):**
+
+```bash
+python train.py --model mkunet   --seeds 42 --no_periodic
+python train.py --model tinyunet --seeds 42 --no_periodic
+```

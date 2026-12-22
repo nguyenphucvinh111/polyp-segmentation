@@ -98,6 +98,8 @@ PolypSeg_Project/
 │   ├── pidnet_s_orig.py      # PIDNet-S as in the official code (CVPR 2023) [7.62M + 0.07M aux head]
 │   ├── nanonet_orig.py       # NanoNet-A/B/C as in the official code (CBMS 2021) [0.23M / 0.13M / 0.03M]
 │   ├── egeunet_orig.py       # EGE-UNet as in the official code (MICCAI 2023) [0.053M]
+│   ├── mkunet.py             # MK-UNet as in the official code (ICCV 2025 Workshops) [0.32M]
+│   ├── tinyunet.py           # TinyU-Net as in the official code (MICCAI 2024) [0.48M]
 │   ├── malunet.py            # MALUNet (BIBM 2022) [0.18M]
 │   ├── fast_scnn.py          # Fast-SCNN (BMVC 2019) [1.14M]
 │   ├── cmunext.py            # CMUNeXt base (arXiv 2024) [2.33M]
