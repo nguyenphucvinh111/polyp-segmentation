@@ -2,6 +2,7 @@
 
 **Trạng thái: chưa có kết quả trên tập test.** Tài liệu này ghi phân tích, các ứng viên, quy tắc chọn đặt trước và cách chạy.
 Mở [notebook Colab](polypzero_colab.ipynb) và chạy lần lượt từng ô.
+Hai notebook phụ: [chỉ train nốt bài thử `cross`](polypzero_cross_colab.ipynb) và [train chính thức `polypzero_c8_in` bằng `train.py`](polypzero_c8_in_colab.ipynb).
 
 ## 1. Vì sao các baseline train từ đầu học chậm
 
