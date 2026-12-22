@@ -61,7 +61,7 @@ Mọi trọng số khởi tạo với σ = 0,003, đầu ra nhân 10 để có c
 | `polypzero_bank` | mọi bộ lọc 3×3 là tổ hợp của 8 mẫu dùng chung toàn mạng | 910.388 | 3,56 |
 | `polypzero_c8` | mỗi bộ lọc 3×3 dùng ở 8 hướng, bước 45° | 873.844 | 4,85 |
 | thêm `_in` | chuẩn hóa màu theo từng ảnh, bỏ qua viền đen | không đổi | không đổi |
-| `edanet_eq` | **đối chứng**: EDANet nguyên kiến trúc, cùng khởi tạo và hệ số đầu ra | 613.664 | 1,87 |
+| `edanet_eq` | **đối chứng**: EDANet đúng bản gốc (`edanet_orig`), cùng khởi tạo và hệ số đầu ra | 678.580 | 2,10 |
 
 ## 4. Quy tắc chọn, đặt trước khi có kết quả
 
@@ -88,7 +88,9 @@ python train.py --model polypzero_XXX --seeds 42 --no_periodic
 3. Số tham số là số **học được**. Khi chạy, trọng số được trải ra thành khoảng 2,65 triệu (`bank`) hoặc 6,98 triệu (`c8`), nên phải báo cáo
    kèm FLOPs và tốc độ.
 4. `c8` đối xứng chính xác với góc 90°, còn góc 45° chỉ gần đúng vì bộ lọc 3×3 được xoay theo vành điểm ảnh.
-5. Bản EGE-UNet trong repo có 159 nghìn tham số, khác bản chính thức. Nên sửa hoặc ghi chú trước khi so sánh.
+5. Một số baseline cũ trong repo không đúng bản gốc (EGE-UNet, NanoNet, ESPNetv2, PIDNet-S, EDANet, ENet). Bản đúng gốc có hậu tố
+   `_orig`, xem `BASELINES_ORIG.md`. Từ nay `edanet_eq` dựng trên `edanet_orig`. Bước chọn model (`select_polypzero.py`) đã chạy với
+   bản đối chứng cũ, nay mang tên `edanet_eq_v1` và vẫn được dùng ở bước đó để chạy lại ra đúng kết quả cũ.
 6. Chưa tìm thấy bài nào dùng bank bộ lọc chung hoặc C8 3×3 cho phân đoạn polyp, nhưng mới tra ở mức nhanh. Cần tra kỹ trước khi viết "lần đầu".
 
 ## 6. Chạy lại phân tích

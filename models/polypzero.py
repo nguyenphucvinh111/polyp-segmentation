@@ -26,6 +26,7 @@ import torch.nn.functional as F
 
 from models import register_model
 from models.edanet import EDANet
+from models.edanet_orig import EDANetOrig
 
 STD = 0.003        # initial deviation of every weight that is followed by BatchNorm
 HEAD_GAIN = 10.0   # output layers have no BatchNorm; the gain gives them the same relative step
@@ -242,20 +243,44 @@ for _kind in CONFIGS:
     register_model(f'polypzero_{_kind}_in')(partial(PolypZero, _kind, input_norm=True))
 
 
-@register_model('edanet_eq')
-class EDANetEqualised(EDANet):
-    """Control: the EDANet baseline with the same initialisation and output gain as PolypZero.
+def equalise(model, head):
+    """PolypZero's initialisation on another network: small weights, a zero output bias."""
+    for layer in model.modules():
+        if isinstance(layer, nn.Conv2d):
+            small_(layer.weight)
+    nn.init.zeros_(head.bias)
+    return model
 
-    Every bias-free convolution of EDANet feeds a BatchNorm.  The layers and their number
-    of parameters are unchanged, so the gap to PolypZero is due to the architecture alone.
+
+@register_model('edanet_eq')
+class EDANetEqualised(EDANetOrig):
+    """Control: EDANet as published (``edanet_orig``) with PolypZero's initialisation and output gain.
+
+    Each bias-free convolution of EDANet feeds a BatchNorm, directly or through the next
+    linear convolution, so only the direction of its weights matters. The layers and
+    their number of parameters are unchanged, so the gap to PolypZero is due to the
+    architecture alone.
     """
 
     def __init__(self):
         super().__init__()
-        for layer in self.modules():
-            if isinstance(layer, nn.Conv2d):
-                small_(layer.weight)
-        nn.init.zeros_(self.classifier[-1].bias)
+        equalise(self, self.project)
+
+    def forward(self, x):
+        return HEAD_GAIN * super().forward(x)
+
+
+@register_model('edanet_eq_v1')
+class EDANetEqualisedV1(EDANet):
+    """The first control, built on the repo's simplified EDANet (models/edanet.py).
+
+    It is kept only so that select_polypzero.py repeats the selection exactly as it was
+    run; ``edanet_eq`` is the control to report.
+    """
+
+    def __init__(self):
+        super().__init__()
+        equalise(self, self.classifier[-1])
 
     def forward(self, x):
         return HEAD_GAIN * super().forward(x)

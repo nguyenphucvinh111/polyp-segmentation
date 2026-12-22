@@ -1,6 +1,9 @@
 """
 PIDNet-S: A Real-time Semantic Segmentation Network Inspired by PID Controller.
 
+NOTE: a simplified variant, not the published network. The published one is
+``pidnet_s_orig`` in models/pidnet_s_orig.py (see BASELINES_ORIG.md).
+
 Reference:
     Xu, J., Xiong, Z., & Bhattacharyya, S. P. (2023).
     PIDNet: A Real-time Semantic Segmentation Network Inspired by PID Controller.

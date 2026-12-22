@@ -1,11 +1,14 @@
 """
 EGE-UNet: An Efficient Group Enhanced UNet for Skin Lesion and Polyp Segmentation.
 
+NOTE: a simplified variant, not the published network. The published one is
+``egeunet_orig`` in models/egeunet_orig.py (see BASELINES_ORIG.md).
+
 Reference:
-    Ruan, J., Xiang, S., Xie, M., Liu, T., & Fu, Y. (2023).
+    Ruan, J., Xie, M., Gao, J., Liu, T., & Fu, Y. (2023).
     EGE-UNet: an Efficient Group Enhanced UNet for skin lesion segmentation.
     International Conference on Medical Image Computing and Computer-Assisted Intervention (MICCAI 2023).
-    arXiv:2307.08041
+    arXiv:2307.08473
     Official repository: https://github.com/JCruan519/EGE-UNet
 
 Architectural Innovations:

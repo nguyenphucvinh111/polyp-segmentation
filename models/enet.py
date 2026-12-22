@@ -1,6 +1,9 @@
 """
 ENet: A Deep Neural Network Architecture for Real-Time Semantic Segmentation.
 
+NOTE: a simplified variant, not the published network. The published one is
+``enet_orig`` in models/enet_orig.py (see BASELINES_ORIG.md).
+
 Reference:
     Paszke, A., Chaurasia, A., Kim, S., & Culurciello, E. (2016).
     ENet: A Deep Neural Network Architecture for Real-Time Semantic Segmentation.

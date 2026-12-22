@@ -41,6 +41,8 @@ from utils.trainer import Trainer
 
 KINDS = ('ind', 'lk', 'bank', 'c8')
 ARMS = ['edanet', 'edanet_eq'] + [f'polypzero_{k}{s}' for k in KINDS for s in ('', '_in')]
+# The selection was run with the first EDANet control; edanet_eq now follows the published EDANet.
+BUILD = {'edanet_eq': 'edanet_eq_v1'}
 TASKS = ('val', 'cross')
 LAST = 10      # epochs averaged for the score
 SAVE = 10      # epochs between two saves
@@ -139,7 +141,7 @@ class Arm:
     def __init__(self, name, seed, epochs, loss):
         train.set_seed(seed)
         self.name, self.history, args = name, [], recipe(name, epochs)
-        self.model = get_model(name)
+        self.model = get_model(BUILD.get(name, name))
         optimizer, _ = train.build_optimizer(args, self.model)
         self.trainer = Trainer(self.model, optimizer, loss, args, None, None)
 
@@ -245,7 +247,7 @@ def report(rows, choice, device_name):
     print(f'{"candidate":20s} {"params":>8s} {"GMAC":>5s} | {"best val":>8s} {"(ep)":>5s} | {"val":>6s} {"cross":>6s} '
           f'{"score":>6s} | {"loss val":>8s} {"loss crs":>8s}')
     for name, r in sorted(rows.items(), key=lambda item: -item[1]['score']):
-        model = get_model(name).eval()
+        model = get_model(BUILD.get(name, name)).eval()
         with torch.no_grad(), FlopCounterMode(display=False) as counter:
             model(torch.zeros(1, 3, 352, 352))
         print(f'{name:20s} {sum(p.numel() for p in model.parameters()):8,d} {counter.get_total_flops() / 2e9:5.2f} | '

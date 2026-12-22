@@ -1,6 +1,9 @@
 """
 ESPNetv2: A Light-weight, Power Efficient, and General Purpose Convolutional Neural Network.
 
+NOTE: a simplified variant, not the published network. The published one is
+``espnetv2_orig`` in models/espnetv2_orig.py (see BASELINES_ORIG.md).
+
 Reference:
     Mehta, S., Rastegari, M., Shapiro, L., & Hajishirzi, H. (2019).
     ESPNetv2: A Light-weight, Power Efficient, and General Purpose Convolutional Neural Network.

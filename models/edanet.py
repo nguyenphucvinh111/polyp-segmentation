@@ -1,12 +1,15 @@
 """
 EDANet: Efficient Dense Modules of Asymmetric Convolution for Real-Time Semantic Segmentation.
 
+NOTE: a simplified variant, not the published network. The published one is
+``edanet_orig`` in models/edanet_orig.py (see BASELINES_ORIG.md).
+
 Reference:
     Lo, S. Y., Hang, H. M., Chan, S. W., & Lin, J. J. (2019).
     Efficient Dense Modules of Asymmetric Convolution for Real-Time Semantic Segmentation.
-    IEEE Transactions on Multimedia, 21(10), 2548-2560.
-    Paper: arXiv:1809.06364 / Official repo: https://github.com/shaoyuanlo/EDANet
-    Target Parameter count: ~0.68M parameters.
+    ACM International Conference on Multimedia in Asia (MMAsia 2019).
+    Paper: arXiv:1809.06323 / Official repo: https://github.com/shaoyuanlo/EDANet
+    This variant: 0.61M parameters; the paper's network has 0.68M.
 """
 
 import torch

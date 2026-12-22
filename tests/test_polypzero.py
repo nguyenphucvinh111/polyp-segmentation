@@ -26,7 +26,7 @@ def settle(model, size=128):
 
 class PolypZeroTest(unittest.TestCase):
     def test_under_one_million_parameters_and_outside_the_pid_recipe(self):
-        for name in NAMES + ['edanet_eq']:
+        for name in NAMES + ['edanet_eq', 'edanet_eq_v1']:
             with self.subTest(name):
                 self.assertLess(sum(p.numel() for p in get_model(name).parameters()), 1_000_000)
                 self.assertNotIn(name, PID_V2_MODELS)
@@ -69,17 +69,25 @@ class PolypZeroTest(unittest.TestCase):
                         self.assertAlmostEqual(p.std().item() / STD, 1, delta=.25, msg=name)
 
     def test_control_keeps_the_layers_of_edanet(self):
-        torch.manual_seed(0)
-        base, control = get_model('edanet'), get_model('edanet_eq')
-        self.assertEqual([(n, p.shape) for n, p in base.named_parameters()],
-                         [(n, p.shape) for n, p in control.named_parameters()])
-        for name, layer in control.named_modules():
-            if isinstance(layer, torch.nn.Conv2d) and layer.weight.numel() >= 200:
-                self.assertAlmostEqual(layer.weight.std().item() / STD, 1, delta=.25, msg=name)
-        control.load_state_dict(base.state_dict())
-        x = torch.randn(1, 3, 64, 64)
-        with torch.no_grad():
-            self.assertTrue(torch.allclose(control.eval()(x), 10 * base.eval()(x)))
+        for base_name, control_name in (('edanet_orig', 'edanet_eq'), ('edanet', 'edanet_eq_v1')):
+            with self.subTest(control_name):
+                torch.manual_seed(0)
+                base, control = get_model(base_name), get_model(control_name)
+                self.assertEqual([(n, p.shape) for n, p in base.named_parameters()],
+                                 [(n, p.shape) for n, p in control.named_parameters()])
+                for name, layer in control.named_modules():
+                    if isinstance(layer, torch.nn.Conv2d) and layer.weight.numel() >= 200:
+                        self.assertAlmostEqual(layer.weight.std().item() / STD, 1, delta=.25, msg=name)
+                control.load_state_dict(base.state_dict())
+                x = torch.randn(1, 3, 64, 64)
+                with torch.no_grad():
+                    self.assertTrue(torch.allclose(control.eval()(x), 10 * base.eval()(x), atol=1e-5))
+
+    def test_selection_still_builds_the_control_it_was_run_with(self):
+        import select_polypzero as sel
+        self.assertIn('edanet_eq', sel.ARMS)
+        self.assertEqual(sel.BUILD, {'edanet_eq': 'edanet_eq_v1'})
+        self.assertEqual(sum(p.numel() for p in get_model('edanet_eq_v1').parameters()), 613_664)
 
     def test_bank_is_one_shared_parameter(self):
         model = copy.deepcopy(PolypZero('bank'))

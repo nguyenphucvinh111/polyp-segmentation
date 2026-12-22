@@ -1,6 +1,9 @@
 """
 NanoNet: Real-Time Polyp Segmentation in Video Capsule Endoscopy and Colonoscopy.
 
+NOTE: a simplified variant, not the published network. The published one is
+``nanonet_orig`` in models/nanonet_orig.py (see BASELINES_ORIG.md).
+
 Reference:
     Jha, D., Tomar, N. K., Ali, S., Riegler, M. A., Johansen, H. D., Johansen, D., & Halvorsen, P. (2021).
     NanoNet: Real-Time Polyp Segmentation in Video Capsule Endoscopy and Colonoscopy.

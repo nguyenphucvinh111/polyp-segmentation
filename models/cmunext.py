@@ -2,7 +2,7 @@
 CMUNeXt: An Efficient Medical Image Segmentation Network based on Large Kernel and Skip Fusion.
 
 Reference:
-    Tang, F., Wang, Q., Jiang, L., Zhou, Q., & Li, K. (2024).
+    Tang, F., Ding, J., Wang, L., Ning, C., & Zhou, S. K. (2024).
     CMUNeXt: An Efficient Medical Image Segmentation Network based on
     Large Kernel and Skip Fusion.
     arXiv:2308.01239
