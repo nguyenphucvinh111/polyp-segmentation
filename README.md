@@ -100,6 +100,7 @@ PolypSeg_Project/
 │   ├── egeunet_orig.py       # EGE-UNet as in the official code (MICCAI 2023) [0.053M]
 │   ├── mkunet.py             # MK-UNet as in the official code (ICCV 2025 Workshops) [0.32M]
 │   ├── tinyunet.py           # TinyU-Net as in the official code (MICCAI 2024) [0.48M]
+│   ├── dhrnet.py             # DHR-Net re-implemented from the authors' code (Displays 2026) [0.065M]
 │   ├── polypzero.py          # PolypZero, trained from scratch (POLYPZERO.md) [0.87M for polypzero_c8_in]
 │   ├── polypzero_ablation.py # ablation variants of polypzero_c8_in (POLYPZERO_ABLATION.md)
 │   ├── malunet.py            # MALUNet (BIBM 2022) [0.18M]

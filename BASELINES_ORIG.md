@@ -129,3 +129,41 @@ for no scheduler".
 python train.py --model mkunet   --seeds 42 --no_periodic
 python train.py --model tinyunet --seeds 42 --no_periodic
 ```
+
+## 8. Baseline mới: DHR-Net (Displays 2026)
+
+Viết lại cho repo từ mạng mà tác giả công bố (`DHR_Net.py`, commit 99ea02b của Phil-y/DHR-Net). Kho của tác giả không có
+file giấy phép, nên mã được viết mới. File `models/dhrnet.py` giữ nguyên cấu trúc lớp, tên lớp, độ rộng mặc định
+(8, 16, 24, 32, 48, 64) và cách khởi tạo, nên state dict của mạng gốc nạp được nguyên vẹn. Thứ tự tạo module cũng giữ như
+bản gốc. Mạng không dùng pretrain; code gốc không nạp trọng số tiền huấn luyện nào.
+
+| Tên | Bài báo | Code gốc | Kiểm tra |
+|---|---|---|---|
+| `dhrnet` | Yang et al., DHR-Net: An ultra-lightweight U-Net based on efficient convolutional attention for medical image segmentation, Displays 93 (2026) 103425, doi:10.1016/j.displa.2026.103425 | Phil-y/DHR-Net, `DHR_Net.py`, commit 99ea02b, không có giấy phép | 65.156 tham số. thop (công cụ mà ghi chú cuối `DHR_Net.py` dùng; thop không đếm GroupNorm và hai hệ số alpha, beta) cho 63.820 tham số và 0,0565 GMac ở 224×224, in ra "0.06 / 0.06", đúng như ghi chú đó |
+
+Đo bằng bộ đo của repo (thop ở 352): `dhrnet` 0,065M tham số, 0,14 GMac (bộ đếm của PyTorch: 0,136 GMac).
+
+**Thay đổi so với code gốc:**
+- `forward` trả logit; code gốc trả `sigmoid(logit)`. `structure_loss` và bộ đánh giá tự áp sigmoid, nên nếu giữ nguyên thì
+  sigmoid bị áp hai lần.
+- Hai khối của timm (`DepthwiseSeparableConv`, `SqueezeExcite`) được viết lại trong file, cùng lớp, tên và giá trị mặc định.
+  Lý do: code gốc import `timm.models.efficientnet_blocks`, mô-đun không có trong timm 1.0.32 (requirements của tác giả cố định
+  timm 0.4.12). Kiểm tra với timm 1.0.32: thay hai khối viết lại bằng khối của timm và nạp cùng trọng số thì đầu ra trùng
+  tuyệt đối (chênh 0) ở cả chế độ train lẫn eval.
+- Drop path bằng 0 trong mạng gốc nên được bỏ.
+
+**Đặc điểm của code gốc được giữ nguyên:**
+- Năm lần max-pool 2×2 rồi cộng skip, nên cạnh ảnh vào phải chia hết cho 32. Các cỡ 256, 352 và 448 của train đa tỉ lệ đều thỏa.
+- Lớp cuối (1×1, 8 → 1) được khởi tạo với độ lệch chuẩn √2 theo công thức fan-out của tác giả, nên logit ban đầu lớn
+  (khoảng −23 đến 4,6 trên ảnh ngẫu nhiên).
+- Khối chú ý không gian dùng chung một conv 7×7 và một BN(1) cho hai nhóm kênh. Cổng là sigmoid(ReLU(·)), nên luôn ≥ 0,5.
+- Chú thích phía trên lớp `DHR_Net` ghi 0,20M tham số cho cùng độ rộng; code đã công bố chỉ có 65.156 tham số.
+
+**Cách train gốc:** không rõ. Kho không có script train/test hay checkpoint polyp. README ghi Python 3.9, PyTorch 2.1.0,
+torchvision 0.16.0, còn `requirements.txt` cố định torch 1.8.1, torchvision 0.9.1.
+
+**Lệnh train (cùng công thức baseline):**
+
+```bash
+python train.py --model dhrnet --seeds 42 --no_periodic
+```

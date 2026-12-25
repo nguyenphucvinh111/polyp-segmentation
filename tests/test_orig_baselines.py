@@ -1,4 +1,4 @@
-"""The baselines rebuilt from their official code or paper (``*_orig``, ``mkunet``, ``tinyunet``).
+"""The baselines rebuilt from their official code or paper (``*_orig``, ``mkunet``, ``tinyunet``, ``dhrnet``).
 
 Each one is checked against the numbers its paper prints, and against the conventions of
 the trainer: one logit map at input size in evaluation, and in training, a list whose
@@ -24,6 +24,7 @@ from models.nanonet_orig import NanoNetOrig  # noqa: E402
 from models.pidnet_s_orig import PIDNetSOrig  # noqa: E402
 from models.mkunet import MK_UNet, CHANNELS as MK_CHANNELS  # noqa: E402
 from models.tinyunet import TinyUNet  # noqa: E402
+from models.dhrnet import DHRNet  # noqa: E402
 
 try:
     import thop    # the counter the official MK-UNet and TinyU-Net scripts use
@@ -42,6 +43,7 @@ ORIGINALS = {
     'egeunet_orig': (53_374, 6),
     'mkunet': (315_566, 1),
     'tinyunet': (481_105, 1),
+    'dhrnet': (65_156, 1),
 }
 
 # Parameters that the official code creates but never uses; they are kept so that the
@@ -97,6 +99,14 @@ class PaperNumbersTest(unittest.TestCase):
         if thop is not None:
             macs = thop.profile(model.eval(), inputs=(torch.zeros(1, 3, 256, 256),), verbose=False)[0]
             self.assertEqual(round(2 * macs / 1e9, 2), 3.33)    # the official script reports 2 x MACs
+
+    def test_dhrnet_matches_the_authors_profile(self):
+        # DHR_Net.py ends with a thop profile at 224x224 that prints "GFLOPs :0.06, Params : 0.06".
+        # thop has no rule for GroupNorm and skips the scalars of the channel attention.
+        self.assertEqual(round(count(DHRNet()) / 1e6, 3), 0.065)
+        if thop is not None:
+            macs, params = thop.profile(DHRNet().eval(), inputs=(torch.zeros(1, 3, 224, 224),), verbose=False)
+            self.assertEqual((round(macs / 1e9, 2), round(params / 1e6, 2)), (0.06, 0.06))
 
     def test_compute_matches_the_papers(self):
         self.assertAlmostEqual(gmac(get_model('egeunet_orig'), 256, 256), 0.072, delta=0.001)

@@ -19,3 +19,7 @@ The other `*_orig` files are written for this repository from published descript
   the official Keras code (https://github.com/DebeshJha/NanoNet). No code is copied.
 * `models/edanet_orig.py` follows the paper and the layer table of
   https://github.com/shaoyuanlo/EDANet, which releases no code.
+* `models/dhrnet.py` re-implements the network of the authors' `DHR_Net.py`
+  (https://github.com/Phil-y/DHR-Net, commit 99ea02b), whose repository has no licence file.
+  The code is written for this repository; it keeps the layer structure, the layer names and
+  the initialisation of the authors' network, so that its state dict loads unchanged.
