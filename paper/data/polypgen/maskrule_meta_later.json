@@ -1,0 +1,16 @@
+[
+ {
+  "folder": "polypgen_dhrnet_results",
+  "gpu": "Tesla T4",
+  "scoring_seconds": 1052.9,
+  "runs": [
+   {
+    "model": "dhrnet",
+    "seed": 42,
+    "sha256": "717bc2c4504130cffb504da038b5bd6c34a1912f51a3b7809abdbfa634cf85ae",
+    "epoch": 94,
+    "checkpoint": "dhrnet.pth"
+   }
+  ]
+ }
+]

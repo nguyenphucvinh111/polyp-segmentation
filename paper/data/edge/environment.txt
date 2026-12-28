@@ -1,0 +1,55 @@
+== device
+NVIDIA Jetson Orin Nano Engineering Reference Developer Kit Super
+== L4T
+# R39 (release), REVISION: 2.1, GCID: 46758480, BOARD: generic, EABI: aarch64, DATE: Fri Aug  7 05:54:22 AM UTC 2026
+# KERNEL_VARIANT: oot
+TARGET_USERSPACE_LIB_DIR=nvidia
+TARGET_USERSPACE_LIB_DIR_PATH=usr/lib/aarch64-linux-gnu/nvidia
+== JetPack
+nvidia-jetpack package not installed
+== OS
+PRETTY_NAME="Ubuntu 24.04.4 LTS"
+6.8.12-1021-tegra
+== TensorRT
+python tensorrt 10.16.2.10
+libnvinfer-bin 10.16.2.10-1+cuda13.2
+libnvinfer-bin-cuda-13.2 
+libnvinfer-dev 10.16.2.10-1+cuda13.2
+libnvinfer-dev-cuda-13.2 
+libnvinfer-dispatch-dev 10.16.2.10-1+cuda13.2
+libnvinfer-dispatch-dev-cuda-13.2 
+libnvinfer-dispatch10 10.16.2.10-1+cuda13.2
+libnvinfer-dispatch10-cuda-13.2 
+== trtexec
+/usr/local/bin/trtexec
+== CUDA
+/usr/local/cuda-13
+/usr/local/cuda-13.2
+== cuDNN
+libcudnn9 
+libcudnn9-cuda-13 9.20.0.46-1
+== python
+Python 3.12.3
+numpy 2.5.4
+Pillow 10.2.0
+pip3 present
+== power mode
+NV Power Mode: 15W
+0
+POWER_MODEL ID=0 NAME=15W
+POWER_MODEL ID=1 NAME=25W
+POWER_MODEL ID=2 NAME=MAXN_SUPER
+== tegrastats
+/usr/bin/tegrastats
+01-01-1970 08:06:25 RAM 844/7485MB (lfb 5x4MB) SWAP 0/8192MB (cached 0MB) CPU [1%@729,0%@729,0%@1036,0%@1036,0%@729,0%@729] GR3D_FREQ 0% cpu@44.781C/44.781C soc2@44.781C/44.781C soc0@45.687C/45.687C gpu@47.562C/47.562C tj@47.562C/47.562C soc1@46.343C/46.343C VDD_IN 4480mW/4480mW/4480mW VDD_CPU_GPU_CV 519mW/519mW/519mW VDD_SOC 1360mW/1360mW/1360mW
+== memory / disk
+               total        used        free      shared  buff/cache   available
+Mem:            7485         988        5481           4        1220        6497
+/dev/nvme0n1p1  233G  204G   17G  93% /
+== package
+0 ONNX files
+CVC-300 0 images 0 masks
+CVC-ClinicDB 0 images 0 masks
+CVC-ColonDB 0 images 0 masks
+ETIS-LaribPolypDB 0 images 0 masks
+Kvasir 0 images 0 masks

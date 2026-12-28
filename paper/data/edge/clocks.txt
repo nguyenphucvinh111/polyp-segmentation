@@ -1,0 +1,6 @@
+GPU MinFreq=1020000000 MaxFreq=1020000000 CurrentFreq=1020000000
+Active GPU TPCs: 4
+EMC MinFreq=3199000000 MaxFreq=3199000000 CurrentFreq=3199000000
+FAN Dynamic Speed Control=disabled hwmon0_pwm1=255
+FAN Dynamic Speed Control=disabled hwmon0_pwm1_enable=1
+NV Power Mode: MAXN_SUPER

@@ -1,0 +1,13 @@
+torch
+torchvision
+numpy
+scipy
+pandas
+Pillow
+matplotlib
+tqdm
+tabulate
+thop
+timm
+huggingface_hub
+requests

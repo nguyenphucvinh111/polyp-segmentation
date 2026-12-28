@@ -1,0 +1,139 @@
+{
+ "checkpoint": "polyporient.pth",
+ "images": 145,
+ "float32": {
+  "max_abs": {
+   "max": 0.0001010894775390625,
+   "mean": 2.710379060657545e-05
+  },
+  "rel": {
+   "max": 1.7193281109939562e-06,
+   "mean": 5.72980862388845e-07
+  },
+  "flip_fixed": {
+   "max": 0.0,
+   "mean": 0.0
+  },
+  "flip_minmax": {
+   "max": 8.070764462809918e-06,
+   "mean": 1.8553481523700958e-08
+  },
+  "images": 145,
+  "changed_fixed": 0,
+  "changed_minmax": 1,
+  "comparisons": 435
+ },
+ "float64": {
+  "max_abs": {
+   "max": 3.907985046680551e-14,
+   "mean": 2.7711166694643907e-14
+  },
+  "rel": {
+   "max": 7.690787371442255e-16,
+   "mean": 5.916914483475046e-16
+  },
+  "flip_fixed": {
+   "max": 0.0,
+   "mean": 0.0
+  },
+  "flip_minmax": {
+   "max": 0.0,
+   "mean": 0.0
+  },
+  "images": 5,
+  "changed_fixed": 0,
+  "changed_minmax": 0,
+  "comparisons": 15
+ },
+ "black_frame": {
+  "size": [
+   500,
+   574
+  ],
+  "pixels_above_tau": 0,
+  "input_range": [
+   -2.1179039478302,
+   -1.804444432258606
+  ],
+  "standardized_range": [
+   -21.179039001464844,
+   -18.044443130493164
+  ],
+  "finite": true,
+  "logit_range": [
+   -33.404666900634766,
+   -13.576042175292969
+  ],
+  "max_sigmoid": 1.2705719427685835e-06,
+  "area_fixed": 0.0,
+  "area_minmax": 0.00012913223140495868
+ },
+ "references": {
+  "polyporient_abl_c4": {
+   "max_abs": {
+    "max": 0.00011730194091796875,
+    "mean": 3.0379733820071167e-05
+   },
+   "rel": {
+    "max": 3.6691853892989457e-06,
+    "mean": 9.141008681372218e-07
+   },
+   "flip_fixed": {
+    "max": 8.070764462809918e-06,
+    "mean": 3.7106963047401917e-08
+   },
+   "flip_minmax": {
+    "max": 0.0,
+    "mean": 0.0
+   },
+   "images": 145,
+   "changed_fixed": 2,
+   "changed_minmax": 0,
+   "comparisons": 435
+  },
+  "polyporient_abl_no_rr": {
+   "max_abs": {
+    "max": 15.37318229675293,
+    "mean": 8.254032571288361
+   },
+   "rel": {
+    "max": 0.6517541408538818,
+    "mean": 0.2859791615571099
+   },
+   "flip_fixed": {
+    "max": 0.3850077479338843,
+    "mean": 0.02030251822694025
+   },
+   "flip_minmax": {
+    "max": 0.3858228951446281,
+    "mean": 0.02028765688823976
+   },
+   "images": 145,
+   "changed_fixed": 435,
+   "changed_minmax": 435,
+   "comparisons": 435
+  },
+  "edanet_orig": {
+   "max_abs": {
+    "max": 15.007181167602539,
+    "mean": 6.958583649273576
+   },
+   "rel": {
+    "max": 0.6589292883872986,
+    "mean": 0.2666092006639503
+   },
+   "flip_fixed": {
+    "max": 0.3870415805785124,
+    "mean": 0.022926277370095942
+   },
+   "flip_minmax": {
+    "max": 0.3871303589876033,
+    "mean": 0.02293722392419493
+   },
+   "images": 145,
+   "changed_fixed": 435,
+   "changed_minmax": 435,
+   "comparisons": 435
+  }
+ }
+}

@@ -1,0 +1,132 @@
+{
+ "theta": {
+  "polyporient": 0.32,
+  "pranet": 0.45,
+  "unet": 0.44,
+  "cmunext": 0.37,
+  "edanet_orig": 0.43,
+  "enet_orig": 0.47,
+  "mkunet": 0.6,
+  "tinyunet": 0.49,
+  "espnetv2_orig": 0.44,
+  "fast_scnn": 0.57,
+  "nanonet_orig": 0.51,
+  "malunet": 0.46,
+  "egeunet_orig": 0.49
+ },
+ "sha256": {
+  "polyporient": "5b81647e9f317603e7aaff999335f4622fb0ac0f62d50cdcbf3ea2e16c5e0dd8",
+  "pranet": "5768a7f0994beaf7c07c05a050b431cb25c6ab7d1775adb6503b74212993198d",
+  "unet": "4b8f9e1f0d0bf62859985b29b6075e9e2be13a9a51b3890e31dc71f5d41e6aff",
+  "cmunext": "d6788a68c6369b0f503cb1e77af0687073c3cd0d0973158e478fa0fa2a92e418",
+  "edanet_orig": "734fe9f535fe41e2fc0c39d54c0a152964651b83e741e4f7842d7e22dee11f5a",
+  "enet_orig": "d75c70f582e21a54269ee36056e5e5c35f9832caa0c02d393e68297ba493ca97",
+  "mkunet": "bd0387f9f37e516448099013ebece0a17274043b35cf244d46063c41a92f15aa",
+  "tinyunet": "7feba6ec48d740eae6ab40737b3caf5c469133ed9341469347a43fdfb889a59f",
+  "espnetv2_orig": "18db03dfd96737ff1e17f388d4af3ce3a29356ea986c2d7b3c5570cab82c1b28",
+  "fast_scnn": "9a3d27e86b1a7877f645ecba99d88bc450702df5f121f5faf8e2599925d556b0",
+  "nanonet_orig": "97af17753302abe1e7995a300a1594f7a1bff419801a78f81b1dec1eab170ac3",
+  "malunet": "00ffd2f5fc2c99a06cbdc6446933ee6ca835e1e405190cad292dcd928fdd482d",
+  "egeunet_orig": "4fe3b7da7400245e516277245487ea8f6305a75b3a398bc6e177a450d6a84d8b"
+ },
+ "frames": 1536,
+ "chunk": 128,
+ "gpu": "Tesla T4",
+ "torch": "2.14.1+cu130",
+ "python": "3.13.18",
+ "scoring_seconds": 409.3,
+ "gate": [
+  {
+   "model": "polyporient",
+   "frames": 1536,
+   "max_abs_dice_diff": 2.9789660738188672e-08,
+   "mean_dice_diff": -2.06177938962812e-10,
+   "max_abs_area_diff_empty": 6.328271240363392e-15
+  },
+  {
+   "model": "pranet",
+   "frames": 1536,
+   "max_abs_dice_diff": 2.9795080402905683e-08,
+   "mean_dice_diff": 1.7064515981883197e-11,
+   "max_abs_area_diff_empty": 6.2450045135165055e-15
+  },
+  {
+   "model": "unet",
+   "frames": 1536,
+   "max_abs_dice_diff": 2.9790641509208626e-08,
+   "mean_dice_diff": -4.938971771740592e-11,
+   "max_abs_area_diff_empty": 8.826273045769994e-15
+  },
+  {
+   "model": "cmunext",
+   "frames": 1536,
+   "max_abs_dice_diff": 2.9762917796993804e-08,
+   "mean_dice_diff": -1.8427881478702728e-10,
+   "max_abs_area_diff_empty": 9.2148511043888e-15
+  },
+  {
+   "model": "edanet_orig",
+   "frames": 1536,
+   "max_abs_dice_diff": 2.9743558727091113e-08,
+   "mean_dice_diff": -1.3730829804561103e-10,
+   "max_abs_area_diff_empty": 6.994405055138486e-15
+  },
+  {
+   "model": "enet_orig",
+   "frames": 1536,
+   "max_abs_dice_diff": 1.0949498847168115e-05,
+   "mean_dice_diff": -7.80876835445508e-09,
+   "max_abs_area_diff_empty": 9.880984919163893e-15
+  },
+  {
+   "model": "mkunet",
+   "frames": 1536,
+   "max_abs_dice_diff": 2.9795047207237246e-08,
+   "mean_dice_diff": -2.24268823380579e-12,
+   "max_abs_area_diff_empty": 6.661338147750939e-15
+  },
+  {
+   "model": "tinyunet",
+   "frames": 1536,
+   "max_abs_dice_diff": 2.978740587522566e-08,
+   "mean_dice_diff": -2.0869793336088135e-10,
+   "max_abs_area_diff_empty": 7.549516567451064e-15
+  },
+  {
+   "model": "espnetv2_orig",
+   "frames": 1536,
+   "max_abs_dice_diff": 2.9764292475142895e-08,
+   "mean_dice_diff": -5.465038158766322e-10,
+   "max_abs_area_diff_empty": 1.1157741397482823e-14
+  },
+  {
+   "model": "fast_scnn",
+   "frames": 1536,
+   "max_abs_dice_diff": 2.9793483014017852e-08,
+   "mean_dice_diff": -1.0671161390182482e-10,
+   "max_abs_area_diff_empty": 5.9396931817445875e-15
+  },
+  {
+   "model": "nanonet_orig",
+   "frames": 1536,
+   "max_abs_dice_diff": 2.978353585980642e-08,
+   "mean_dice_diff": -1.37823311767223e-10,
+   "max_abs_area_diff_empty": 7.466249840604178e-15
+  },
+  {
+   "model": "malunet",
+   "frames": 1536,
+   "max_abs_dice_diff": 2.974798640753562e-08,
+   "mean_dice_diff": 1.5069871210197094e-10,
+   "max_abs_area_diff_empty": 5.662137425588298e-15
+  },
+  {
+   "model": "egeunet_orig",
+   "frames": 1536,
+   "max_abs_dice_diff": 2.977007884652494e-08,
+   "mean_dice_diff": -2.353778180739711e-10,
+   "max_abs_area_diff_empty": 6.689093723366568e-15
+  }
+ ],
+ "finished": "2026-12-24 05:11:14"
+}

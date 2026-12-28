@@ -1,0 +1,36 @@
+case,set,image,model,dice
+Median,CVC-300,187.png,unet,0.9338
+Median,CVC-300,187.png,pranet,0.9380
+Median,CVC-300,187.png,cmunext,0.9262
+Median,CVC-300,187.png,edanet_orig,0.9088
+Median,CVC-300,187.png,mkunet,0.9100
+Median,CVC-300,187.png,tinyunet,0.8872
+Median,CVC-300,187.png,polyporient,0.9155
+25th pct.,CVC-300,155.png,unet,0.4904
+25th pct.,CVC-300,155.png,pranet,0.8244
+25th pct.,CVC-300,155.png,cmunext,0.4365
+25th pct.,CVC-300,155.png,edanet_orig,0.7269
+25th pct.,CVC-300,155.png,mkunet,0.4871
+25th pct.,CVC-300,155.png,tinyunet,0.4375
+25th pct.,CVC-300,155.png,polyporient,0.7624
+10th pct.,ETIS-LaribPolypDB,71.png,unet,0.0000
+10th pct.,ETIS-LaribPolypDB,71.png,pranet,0.5199
+10th pct.,ETIS-LaribPolypDB,71.png,cmunext,0.5591
+10th pct.,ETIS-LaribPolypDB,71.png,edanet_orig,0.2098
+10th pct.,ETIS-LaribPolypDB,71.png,mkunet,0.4967
+10th pct.,ETIS-LaribPolypDB,71.png,tinyunet,0.0000
+10th pct.,ETIS-LaribPolypDB,71.png,polyporient,0.4370
+5th pct.,CVC-ColonDB,376.png,unet,0.0000
+5th pct.,CVC-ColonDB,376.png,pranet,0.1149
+5th pct.,CVC-ColonDB,376.png,cmunext,0.7523
+5th pct.,CVC-ColonDB,376.png,edanet_orig,0.7237
+5th pct.,CVC-ColonDB,376.png,mkunet,0.0000
+5th pct.,CVC-ColonDB,376.png,tinyunet,0.6778
+5th pct.,CVC-ColonDB,376.png,polyporient,0.0815
+Worst,ETIS-LaribPolypDB,157.png,unet,0.1452
+Worst,ETIS-LaribPolypDB,157.png,pranet,0.0982
+Worst,ETIS-LaribPolypDB,157.png,cmunext,0.1108
+Worst,ETIS-LaribPolypDB,157.png,edanet_orig,0.0224
+Worst,ETIS-LaribPolypDB,157.png,mkunet,0.0015
+Worst,ETIS-LaribPolypDB,157.png,tinyunet,0.0001
+Worst,ETIS-LaribPolypDB,157.png,polyporient,0.0000

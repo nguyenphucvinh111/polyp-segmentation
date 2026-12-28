@@ -1,0 +1,11 @@
+{
+  "device": "NVIDIA Jetson Orin Nano Engineering Reference Developer Kit Super",
+  "l4t": "# R39 (release), REVISION: 2.1, GCID: 46758480, BOARD: generic, EABI: aarch64, DATE: Fri Aug  7 05:54:22 AM UTC 2026\n# KERNEL_VARIANT: oot\nTARGET_USERSPACE_LIB_DIR=nvidia\nTARGET_USERSPACE_LIB_DIR_PATH=usr/lib/aarch64-linux-gnu/nvidia",
+  "kernel": "6.8.12-1021-tegra",
+  "python": "3.12.3",
+  "numpy": "2.5.4",
+  "nvpmodel": "NV Power Mode: MAXN_SUPER\n2",
+  "jetpack": "",
+  "cuda": "13.2.86",
+  "tensorrt": "10.16.2.10"
+}
