@@ -9,8 +9,8 @@ best weights and the last checkpoint of the run to <drive>/runs/backup/<run>, so
 disconnection continues from that copy when the same command is run again with the same Google account. The
 checkpoints of PraNet and U-Net take several hundred MB with the optimizer state, so these runs are not copied
 during training and restart after a disconnection. A finished run copies its logs, settings, test results and
-selected weights to <drive>/runs and is skipped afterwards. When every requested run is finished, the logs and
-results go to <drive>/send_back_<label>.zip and the weights to <drive>/weights_<label>.zip.
+selected weights to <drive>/runs and is skipped afterwards. When every requested run is finished, the logs, test
+results and selected weights of these runs go to one file, <drive>/<label>.zip.
 """
 import argparse
 import csv
@@ -98,7 +98,7 @@ def select(stage=None, model=None, seeds=None):
 
 
 def label(stage=None, model=None, seeds=None):
-    name = '_'.join(part for part in (stage, model and model.replace(':', '_')) if part)
+    name = '_'.join(part for part in (stage and f'stage_{stage}', model and model.replace(':', '_')) if part)
     return name + ''.join(f'_s{s}' for s in seeds or [])
 
 
@@ -208,25 +208,19 @@ class Runner:
         self.publish(tag)
 
 
-def send_back(drive, name, jobs):
-    """Zip the logs and results, and the selected weights, of `jobs` next to the runs folder."""
+def pack(drive, name, jobs):
+    """Zip the logs, test results and selected weights of `jobs` into <drive>/<name>.zip."""
     output = f'{drive}/runs'
-    target = f'{drive}/send_back_{name}.zip'
+    target = f'{drive}/{name}.zip'
     with zipfile.ZipFile(target, 'w', zipfile.ZIP_DEFLATED) as z:
         for j in jobs:
             tag = j['tag']
             for path in (f'logs/{tag}/train_log.csv', f'logs/{tag}/environment.json', f'logs/{tag}_config.json',
-                         f'results/{tag}/metrics.csv', f'results/{tag}/per_image.csv', f'results/{tag}/efficiency.csv'):
+                         f'results/{tag}/metrics.csv', f'results/{tag}/per_image.csv', f'results/{tag}/efficiency.csv',
+                         f'weights/{tag}.pth'):
                 if os.path.exists(f'{output}/{path}'):
                     z.write(f'{output}/{path}', path)
-    weights = f'{drive}/weights_{name}.zip'
-    with zipfile.ZipFile(weights, 'w', zipfile.ZIP_DEFLATED) as z:
-        for j in jobs:
-            path = f"{output}/weights/{j['tag']}.pth"
-            if os.path.exists(path):
-                z.write(path, f"weights/{j['tag']}.pth")
-    for path in (target, weights):
-        print(path, round(os.path.getsize(path) / 1e6, 2), 'MB')
+    print(target, round(os.path.getsize(target) / 1e6, 2), 'MB')
 
 
 def main():
@@ -250,8 +244,8 @@ def main():
     runner = Runner(args.drive, args.local, check_data(args.data_root), args.backup_minutes, args.test_args)
     for j in jobs:
         runner.run(j)
-    send_back(args.drive, name, jobs)
-    print(f'finished {name}: download send_back_{name}.zip and weights_{name}.zip from {args.drive}')
+    pack(args.drive, name, jobs)
+    print(f'finished {name}: download {name}.zip from {args.drive}')
 
 
 if __name__ == '__main__':

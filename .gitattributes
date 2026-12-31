@@ -2,3 +2,4 @@
 *.sh text eol=lf
 *.otf binary
 *.pth binary
+paper/data/split_v2/*.csv -text

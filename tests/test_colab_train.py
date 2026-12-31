@@ -19,8 +19,8 @@ class PlanTest(unittest.TestCase):
     def test_stage(self):
         jobs = ct.select('3a', 'edanet_orig')
         self.assertEqual([j['tag'] for j in jobs], ['v2_edanet_orig_lr0.0003_s42', 'v2_edanet_orig_lr0.001_s42'])
-        self.assertEqual(ct.label('3a', 'edanet_orig'), '3a_edanet_orig')
-        self.assertEqual(ct.label('1b'), '1b')
+        self.assertEqual(ct.label('3a', 'edanet_orig'), 'stage_3a_edanet_orig')
+        self.assertEqual(ct.label('1b'), 'stage_1b')
 
     def test_refused(self):
         for kwargs in (dict(), dict(model='polyporient'), dict(model='unet', seeds=[43]),
