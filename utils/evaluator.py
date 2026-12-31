@@ -5,7 +5,7 @@ import numpy as np
 from PIL import Image
 from tqdm import tqdm
 import pandas as pd
-from utils.metrics import MetricCalculator
+from utils.metrics import MetricCalculator, boundary_f1
 from utils.dataloader import TestDataset
 from utils.edge_profiler import EdgeProfiler
 
@@ -34,6 +34,7 @@ class Evaluator:
         self.model_name = model_name or (model.__class__.__name__ if model else "Model")
         self.weights_path = weights_path
         self.metrics = MetricCalculator()
+        self.per_image = []
 
     def benchmark_efficiency(self, measure_cpu: bool = True) -> dict:
         assert self.model is not None, "Model must be provided for profiling."
@@ -45,12 +46,13 @@ class Evaluator:
         )
         return profiler.profile(measure_cpu=measure_cpu)
 
-    def evaluate_all(self, save_results_dir: str = None, use_tta: bool = False) -> dict:
+    def evaluate_all(self, save_results_dir: str = None, use_tta: bool = False, save_masks: bool = True) -> dict:
         assert self.model is not None, "Model must be provided for evaluation."
         self.model.eval()
         self.model.to(self.device)
 
         all_results = {}
+        self.per_image = []
 
         for ds_name in self.TEST_SETS:
             img_dir = os.path.join(self.data_root, ds_name, 'images')
@@ -64,7 +66,7 @@ class Evaluator:
             self.metrics.reset()
 
             save_mask_dir = None
-            if save_results_dir:
+            if save_results_dir and save_masks:
                 save_mask_dir = os.path.join(save_results_dir, ds_name)
                 os.makedirs(save_mask_dir, exist_ok=True)
 
@@ -97,6 +99,13 @@ class Evaluator:
                     pred_norm = (pred_sig - pred_sig.min()) / (pred_sig.max() - pred_sig.min() + 1e-8)
 
                     self.metrics.update(pred_norm, gt_np)
+                    m = self.metrics
+                    self.per_image.append({
+                        'dataset': ds_name, 'image': name, 'dice': m.dices[-1], 'iou': m.ious[-1],
+                        'recall': m.recalls[-1], 'precision': m.precisions[-1],
+                        'boundary_f1': boundary_f1(pred_norm > 0.5, gt_np > 0.5),
+                        'p_max': float(pred_sig.max()), 'gt_fraction': float((gt_np > 0.5).mean()),
+                        'pred_fraction': float((pred_norm > 0.5).mean())})
 
                     if save_mask_dir:
                         out_img = (pred_norm * 255.0).astype(np.uint8)
@@ -114,6 +123,11 @@ class Evaluator:
             all_results['Mean'] = mean_row
 
         return all_results
+
+    def save_per_image(self, path: str):
+        os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+        pd.DataFrame(self.per_image).to_csv(path, index=False)
+        print(f"[Evaluator] Saved per-image metrics to '{path}'.")
 
     def print_table(self, results: dict = None, efficiency: dict = None, model_name: str = None):
         m_name = model_name or self.model_name

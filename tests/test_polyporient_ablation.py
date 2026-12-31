@@ -12,6 +12,8 @@ from models.polyporient_ablation import (ABLATIONS, FULL, MATCHED_IND, PolypOrie
                                        named_kernels, ring_tables)
 from tests.test_polyporient import settle
 
+WIDE = {'no_rr_wide': 6_990_724, 'c4_wide': 1_747_684, 'c2_wide': 3_495_364}
+
 def built(make, seed=0):
     torch.manual_seed(seed)
     model = make()
@@ -74,8 +76,8 @@ class VariantTest(unittest.TestCase):
         for name in ABLATIONS:
             with self.subTest(name):
                 count = size(PolypOrientAblation(name))
-                if name == 'no_rr_wide':
-                    self.assertEqual(count, 6_990_724)
+                if name in WIDE:
+                    self.assertEqual(count, WIDE[name])
                 else:
                     self.assertLess(count, 1_000_000)
                     self.assertLess(abs(count / full - 1), .02)
@@ -98,13 +100,31 @@ class VariantTest(unittest.TestCase):
 
     def test_rotation_invariance_comes_from_ring_rotation(self):
         x = torch.randn(1, 3, 128, 128)
-        for name, invariant in (('full', True), ('c4', True), ('no_fov', True), ('no_rr', False)):
+        exact = {'full': (1, 2, 3), 'c4': (1, 2, 3), 'c4_wide': (1, 2, 3), 'c2': (2,), 'c2_wide': (2,),
+                 'no_fov': (1, 2, 3), 'no_rr': ()}
+        for name, turns in exact.items():
             model = settle(PolypOrientAblation(name))
             with torch.no_grad(), self.subTest(name):
                 straight = model(x)
-                error = max((model(x.rot90(k, (-2, -1))) - straight.rot90(k, (-2, -1))).abs().max().item()
-                            for k in (1, 2, 3)) / straight.std().item()
-                (self.assertLess if invariant else self.assertGreater)(error, 1e-3 if invariant else 1e-1)
+                for k in (1, 2, 3):
+                    error = (model(x.rot90(k, (-2, -1))) - straight.rot90(k, (-2, -1))).abs().max().item()
+                    error /= straight.std().item()
+                    (self.assertLess if k in turns else self.assertGreater)(error, 1e-3 if k in turns else 1e-1)
+
+    def test_initialisation_factorial(self):
+        reference = dict(PolypOrientAblation('full').named_parameters())
+        for name, gain, init, scale in (('aci_gain1', 1.0, 'aci', 1.0), ('default_gain10', 10.0, 'default', None),
+                                        ('sigma_0p001', 10.0, 'aci', 1 / 3), ('sigma_0p01', 10.0, 'aci', 10 / 3)):
+            torch.manual_seed(0)
+            model = PolypOrientAblation(name)
+            with self.subTest(name):
+                self.assertEqual({head.gain for head in model.heads}, {gain})
+                self.assertEqual(model.cfg['init'], init)
+                if scale is not None:
+                    torch.manual_seed(0)
+                    full = dict(PolypOrientAblation('full').named_parameters())
+                    for key, _, _ in named_kernels(model):
+                        self.assertTrue(torch.allclose(dict(model.named_parameters())[key], full[key] * scale), key)
 
     def test_outputs_and_gradients(self):
         for name in ABLATIONS:

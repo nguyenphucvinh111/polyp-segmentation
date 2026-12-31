@@ -13,6 +13,7 @@ FULL = dict(conv='c8', widths=CONFIGS['c8']['widths'], depth=CONFIGS['c8']['dept
 
 MATCHED_IND = dict(conv='ind', widths=(24, 44, 68, 92), stem=(12, 16))
 MATCHED_C4 = dict(conv='c4', widths=(44, 92, 136, 180), stem=(24, 32))
+MATCHED_C2 = dict(conv='c2', widths=(32, 64, 96, 128), stem=(16, 24))
 DEFAULT_INIT = dict(init='default', gain=1.0)
 
 ABLATIONS = {
@@ -24,6 +25,13 @@ ABLATIONS = {
     'global_std': ('FoV-Std -> standardisation over all pixels, black border included', dict(image_norm='global')),
     'no_rr_wide': ('RR-Conv -> independent 3x3 kernels at the full widths (same compute, 8x parameters)',
                    dict(conv='ind')),
+    'c2': ('8 orientations -> 2 (exact 180 degree steps), widths / 2 (same budget)', MATCHED_C2),
+    'c4_wide': ('8 orientations -> 4 at the full widths (same compute, 2x parameters)', dict(conv='c4')),
+    'c2_wide': ('8 orientations -> 2 at the full widths (same compute, 4x parameters)', dict(conv='c2')),
+    'aci_gain1': ('ACI kept, head gain 10 -> 1', dict(gain=1.0)),
+    'default_gain10': ('ACI -> PyTorch default initialisation, head gain 10 kept', dict(init='default')),
+    'sigma_0p001': ('ACI standard deviation 0.003 -> 0.001', dict(sigma=0.001)),
+    'sigma_0p01': ('ACI standard deviation 0.003 -> 0.01', dict(sigma=0.01)),
 }
 
 def config(name):
@@ -106,9 +114,10 @@ class PolypOrientAblation(nn.Module):
         self.input_norm = {'fov': ImageNorm, 'global': GlobalImageNorm, 'none': nn.Identity}[cfg['image_norm']]()
         if cfg['conv'] == 'c8':
             conv, project, lift, turns = OrientedConv, partial(OrientedConv, k=1), partial(OrientedConv, lift=True), 8
-        elif cfg['conv'] == 'c4':
-            conv, turns = partial(RingConv, turns=4), 4
-            project, lift = partial(RingConv, k=1, turns=4), partial(RingConv, lift=True, turns=4)
+        elif cfg['conv'] in ('c4', 'c2'):
+            turns = int(cfg['conv'][1])
+            conv = partial(RingConv, turns=turns)
+            project, lift = partial(RingConv, k=1, turns=turns), partial(RingConv, lift=True, turns=turns)
         else:
             conv, project, lift, turns = ConvBN, partial(ConvBN, k=1), ConvBN, 1
         block = partial(Residual, conv)

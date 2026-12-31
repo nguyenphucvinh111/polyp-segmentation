@@ -1,0 +1,370 @@
+image_a,image_b,sequence_a,sequence_b,view,hash_distance,correlation,decision,basis
+dev:101.png,dev:71.png,5,4,0,10,0.9031,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:110.png,dev:454.png,6,22,0,8,0.9039,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:110.png,dev:465.png,6,22,0,10,0.9141,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:111.png,dev:449.png,6,22,0,10,0.9221,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:111.png,dev:452.png,6,22,0,10,0.9012,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:111.png,dev:454.png,6,22,0,8,0.9076,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:111.png,dev:466.png,6,22,0,10,0.9186,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:111.png,CVC-ClinicDB:453.png,6,22,0,10,0.9144,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:112.png,dev:449.png,6,22,0,10,0.9146,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:112.png,dev:455.png,6,22,0,10,0.9134,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:112.png,dev:456.png,6,22,0,10,0.9107,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:112.png,dev:461.png,6,22,0,10,0.9046,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:112.png,dev:462.png,6,22,0,10,0.933,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:112.png,dev:466.png,6,22,0,10,0.9139,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:112.png,CVC-ClinicDB:453.png,6,22,0,8,0.9133,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:112.png,CVC-ClinicDB:459.png,6,22,0,10,0.9008,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:113.png,dev:449.png,6,22,0,10,0.9146,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:113.png,dev:455.png,6,22,0,10,0.9134,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:113.png,dev:456.png,6,22,0,10,0.9107,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:113.png,dev:461.png,6,22,0,10,0.9045,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:113.png,dev:462.png,6,22,0,10,0.933,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:113.png,dev:466.png,6,22,0,10,0.9139,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:113.png,CVC-ClinicDB:453.png,6,22,0,8,0.9134,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:113.png,CVC-ClinicDB:459.png,6,22,0,10,0.9008,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:115.png,dev:452.png,6,22,0,8,0.9404,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:115.png,dev:457.png,6,22,0,10,0.9141,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:115.png,dev:461.png,6,22,0,10,0.9214,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:115.png,dev:462.png,6,22,0,8,0.9393,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:115.png,dev:463.png,6,22,0,8,0.9082,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:115.png,dev:466.png,6,22,0,8,0.9197,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:115.png,CVC-ClinicDB:205.png,6,10,0,10,0.901,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:115.png,CVC-ClinicDB:453.png,6,22,0,10,0.9212,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:115.png,CVC-ClinicDB:459.png,6,22,0,10,0.9075,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:116.png,dev:449.png,6,22,0,10,0.9192,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:116.png,dev:450.png,6,22,0,10,0.901,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:116.png,dev:452.png,6,22,0,8,0.9524,different scene,viewed
+dev:116.png,dev:457.png,6,22,0,10,0.9191,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:116.png,dev:458.png,6,22,0,8,0.9188,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:116.png,dev:460.png,6,22,0,10,0.9532,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:116.png,dev:462.png,6,22,0,6,0.9523,different scene,viewed
+dev:116.png,dev:463.png,6,22,0,8,0.9207,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:116.png,CVC-ClinicDB:205.png,6,10,0,8,0.9052,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:116.png,CVC-ClinicDB:459.png,6,22,0,10,0.9088,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:118.png,dev:462.png,6,22,0,10,0.9131,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:120.png,dev:452.png,6,22,0,10,0.9314,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:120.png,dev:457.png,6,22,0,6,0.9217,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:120.png,dev:458.png,6,22,0,8,0.9152,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:120.png,dev:462.png,6,22,0,8,0.9409,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:120.png,dev:463.png,6,22,0,8,0.9095,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:120.png,dev:465.png,6,22,0,10,0.9202,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:120.png,dev:466.png,6,22,0,8,0.9139,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:121.png,dev:457.png,6,22,0,6,0.9227,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:121.png,dev:458.png,6,22,0,10,0.9141,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:121.png,dev:463.png,6,22,0,10,0.9035,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:121.png,dev:465.png,6,22,0,8,0.9246,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:121.png,dev:466.png,6,22,0,10,0.9072,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:121.png,dev:64.png,6,3,5,10,0.9038,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:122.png,dev:457.png,6,22,0,10,0.9182,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:122.png,dev:458.png,6,22,0,8,0.9052,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:122.png,dev:460.png,6,22,0,10,0.9058,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:122.png,dev:462.png,6,22,0,10,0.9102,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:132.png,dev:189.png,7,9,0,10,0.9251,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:132.png,dev:370.png,7,18,0,10,0.9154,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:133.png,dev:563.png,7,27,0,10,0.9054,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:133.png,CVC-ClinicDB:185.png,7,9,0,10,0.9039,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:136.png,dev:364.png,7,18,0,10,0.9262,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:136.png,dev:365.png,7,18,0,10,0.9265,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:136.png,dev:379.png,7,18,0,10,0.9277,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:136.png,dev:382.png,7,18,0,10,0.9234,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:137.png,dev:214.png,7,11,0,10,0.9003,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:137.png,dev:364.png,7,18,0,8,0.9455,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:137.png,dev:365.png,7,18,0,8,0.9456,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:137.png,dev:366.png,7,18,0,8,0.9478,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:137.png,dev:367.png,7,18,0,8,0.9428,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:137.png,dev:368.png,7,18,0,8,0.9287,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:137.png,dev:369.png,7,18,0,8,0.9254,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:137.png,dev:370.png,7,18,0,8,0.9118,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:137.png,dev:371.png,7,18,0,8,0.9097,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:137.png,dev:372.png,7,18,0,8,0.9131,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:137.png,dev:375.png,7,18,0,10,0.9286,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:137.png,dev:377.png,7,18,0,8,0.9151,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:137.png,dev:378.png,7,18,0,8,0.9116,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:137.png,dev:380.png,7,18,0,8,0.9481,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:137.png,dev:382.png,7,18,0,8,0.9336,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:137.png,dev:563.png,7,27,0,8,0.9149,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:137.png,CVC-ClinicDB:374.png,7,18,0,10,0.938,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:137.png,CVC-ClinicDB:381.png,7,18,0,6,0.9403,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:138.png,dev:370.png,7,18,0,10,0.9047,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:138.png,dev:563.png,7,27,0,10,0.9188,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:147.png,CVC-ClinicDB:555.png,7,27,0,8,0.9022,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:150.png,dev:550.png,7,27,0,10,0.9147,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:150.png,dev:551.png,7,27,0,10,0.915,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:155.png,dev:53.png,8,3,1,10,0.9047,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:158.png,dev:48.png,8,2,0,10,0.913,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:158.png,CVC-ClinicDB:50.png,8,2,0,10,0.9116,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:169.png,dev:48.png,8,2,0,8,0.9354,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:169.png,CVC-ClinicDB:50.png,8,2,0,8,0.9165,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:172.png,CVC-ClinicDB:61.png,8,3,1,10,0.9085,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:178.png,dev:256.png,9,13,0,8,0.9172,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:180.png,dev:216.png,9,11,0,6,0.9467,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:180.png,dev:219.png,9,11,0,10,0.9401,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:180.png,dev:226.png,9,11,0,8,0.9458,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:180.png,CVC-ClinicDB:307.png,9,15,0,6,0.9253,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:182.png,dev:216.png,9,11,0,8,0.949,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:182.png,dev:218.png,9,11,0,10,0.9414,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:182.png,dev:219.png,9,11,0,10,0.9352,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:182.png,dev:226.png,9,11,0,8,0.9497,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:182.png,dev:564.png,9,27,0,10,0.9223,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:182.png,CVC-ClinicDB:307.png,9,15,0,10,0.9215,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:183.png,dev:216.png,9,11,0,10,0.9494,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:183.png,dev:226.png,9,11,0,8,0.9514,different scene,viewed
+dev:183.png,dev:564.png,9,27,0,10,0.9219,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:184.png,dev:256.png,9,13,0,10,0.904,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:184.png,dev:337.png,9,16,1,10,0.9087,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:184.png,dev:467.png,9,23,0,10,0.9175,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:184.png,dev:469.png,9,23,0,10,0.9258,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:184.png,dev:475.png,9,23,0,10,0.9275,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:184.png,dev:553.png,9,27,0,10,0.9199,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:184.png,dev:ck2bxlujamu330725szlc2jdu.png,9,,1,10,0.9057,different scene,viewed
+dev:186.png,dev:226.png,9,11,0,10,0.9397,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:186.png,dev:256.png,9,13,0,10,0.91,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:186.png,dev:564.png,9,27,0,10,0.9142,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:187.png,dev:216.png,9,11,0,10,0.911,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:187.png,dev:226.png,9,11,0,10,0.9269,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:187.png,CVC-ClinicDB:555.png,9,27,0,10,0.9085,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:188.png,dev:557.png,9,27,0,8,0.9035,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:188.png,CVC-ClinicDB:555.png,9,27,0,10,0.9114,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:189.png,dev:216.png,9,11,0,8,0.9259,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:189.png,dev:226.png,9,11,0,10,0.926,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:189.png,dev:475.png,9,23,0,10,0.9336,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:189.png,dev:557.png,9,27,0,10,0.9086,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:189.png,dev:563.png,9,27,0,10,0.9122,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:190.png,dev:554.png,9,27,0,8,0.9132,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:192.png,dev:309.png,9,15,0,10,0.9075,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:192.png,dev:472.png,9,23,0,10,0.915,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:192.png,dev:475.png,9,23,0,8,0.9144,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:193.png,dev:215.png,9,11,0,10,0.9231,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:193.png,dev:216.png,9,11,0,6,0.9449,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:193.png,dev:218.png,9,11,0,10,0.9359,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:193.png,dev:219.png,9,11,0,10,0.9445,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:193.png,dev:226.png,9,11,0,10,0.952,different scene,viewed
+dev:193.png,dev:522.png,9,25,0,8,0.9122,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:193.png,CVC-ClinicDB:307.png,9,15,0,10,0.9192,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:194.png,dev:226.png,9,11,0,10,0.9292,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:195.png,dev:226.png,9,11,0,10,0.9313,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:195.png,dev:469.png,9,23,0,10,0.9001,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:196.png,dev:226.png,9,11,0,10,0.9305,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:200.png,dev:232.png,10,12,0,10,0.9062,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:200.png,dev:540.png,10,26,0,10,0.9395,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:200.png,dev:544.png,10,26,0,10,0.9342,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:201.png,dev:540.png,10,26,0,8,0.9374,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:201.png,dev:544.png,10,26,0,6,0.9305,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:202.png,dev:232.png,10,12,0,10,0.9041,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:202.png,dev:540.png,10,26,0,10,0.9393,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:202.png,dev:544.png,10,26,0,10,0.934,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:203.png,dev:228.png,10,12,0,10,0.9183,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:204.png,dev:228.png,10,12,0,10,0.9169,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:204.png,dev:450.png,10,22,0,10,0.942,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:204.png,dev:466.png,10,22,0,10,0.9333,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:204.png,CVC-ClinicDB:459.png,10,22,0,10,0.941,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:207.png,CVC-ClinicDB:526.png,11,25,0,10,0.9005,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:215.png,CVC-ClinicDB:179.png,11,9,0,8,0.9318,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:216.png,CVC-ClinicDB:179.png,11,9,0,6,0.9372,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:216.png,CVC-ClinicDB:181.png,11,9,0,6,0.9476,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:216.png,CVC-ClinicDB:307.png,11,15,0,10,0.9161,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:218.png,CVC-ClinicDB:179.png,11,9,0,10,0.9291,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:219.png,CVC-ClinicDB:179.png,11,9,0,8,0.9368,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:225.png,dev:522.png,11,25,0,6,0.918,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:225.png,dev:563.png,11,27,0,8,0.936,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:225.png,CVC-ClinicDB:179.png,11,9,0,10,0.9052,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:225.png,CVC-ClinicDB:555.png,11,27,0,8,0.9084,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:226.png,dev:522.png,11,25,0,10,0.9299,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:226.png,dev:556.png,11,27,0,10,0.9149,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:226.png,dev:564.png,11,27,0,10,0.9384,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:226.png,CVC-ClinicDB:179.png,11,9,0,8,0.9484,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:226.png,CVC-ClinicDB:181.png,11,9,0,10,0.9489,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:230.png,dev:448.png,12,22,0,10,0.9057,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:230.png,CVC-ClinicDB:464.png,12,22,0,10,0.9117,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:232.png,dev:455.png,12,22,0,10,0.9107,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:232.png,dev:456.png,12,22,0,10,0.906,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:232.png,CVC-ClinicDB:205.png,12,10,0,8,0.9229,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:232.png,CVC-ClinicDB:464.png,12,22,0,8,0.9188,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:233.png,dev:450.png,12,22,0,8,0.9198,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:233.png,dev:455.png,12,22,0,10,0.9074,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:233.png,dev:461.png,12,22,0,10,0.926,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:233.png,CVC-ClinicDB:205.png,12,10,0,8,0.9199,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:233.png,CVC-ClinicDB:459.png,12,22,0,8,0.9247,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:233.png,CVC-ClinicDB:464.png,12,22,0,8,0.9192,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:234.png,dev:450.png,12,22,0,8,0.9076,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:234.png,dev:461.png,12,22,0,10,0.9117,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:234.png,CVC-ClinicDB:205.png,12,10,0,8,0.9091,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:234.png,CVC-ClinicDB:459.png,12,22,0,8,0.9109,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:234.png,CVC-ClinicDB:464.png,12,22,0,8,0.9037,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:241.png,CVC-ColonDB:217.png,12,,0,10,0.9002,different scene,viewed
+dev:242.png,dev:451.png,12,22,0,10,0.9133,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:242.png,dev:466.png,12,22,0,10,0.9047,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:243.png,dev:487.png,12,24,0,10,0.9089,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:244.png,dev:489.png,12,24,0,10,0.9055,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:246.png,dev:466.png,12,22,0,8,0.9073,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:246.png,CVC-ClinicDB:205.png,12,10,0,6,0.905,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:247.png,dev:466.png,12,22,0,10,0.9028,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:248.png,CVC-ClinicDB:205.png,12,10,0,10,0.9034,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:252.png,CVC-ClinicDB:559.png,12,27,0,10,0.9146,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:256.png,CVC-ClinicDB:185.png,13,9,0,10,0.9124,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:26.png,dev:90.png,2,5,0,10,0.9613,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:26.png,dev:91.png,2,5,0,10,0.9591,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:26.png,dev:95.png,2,5,0,8,0.9669,different scene,viewed
+dev:26.png,dev:96.png,2,5,0,8,0.9653,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:262.png,dev:510.png,13,25,0,8,0.9147,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:27.png,dev:444.png,2,21,0,8,0.9097,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:27.png,dev:83.png,2,5,0,10,0.9496,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:27.png,dev:84.png,2,5,0,6,0.9606,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:27.png,dev:85.png,2,5,0,8,0.9594,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:27.png,dev:86.png,2,5,0,6,0.9487,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:27.png,dev:87.png,2,5,0,6,0.9652,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:27.png,dev:88.png,2,5,0,10,0.9376,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:27.png,dev:90.png,2,5,0,4,0.9678,different scene,viewed
+dev:27.png,dev:91.png,2,5,0,6,0.968,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:27.png,dev:92.png,2,5,0,6,0.9607,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:27.png,dev:94.png,2,5,0,8,0.9484,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:27.png,dev:96.png,2,5,0,10,0.9665,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:27.png,CVC-ClinicDB:89.png,2,5,0,6,0.9652,different scene,viewed
+dev:28.png,dev:83.png,2,5,0,8,0.9199,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:28.png,dev:84.png,2,5,0,10,0.9308,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:28.png,dev:86.png,2,5,0,8,0.9186,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:28.png,dev:87.png,2,5,0,10,0.9329,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:28.png,dev:88.png,2,5,0,10,0.9055,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:28.png,dev:90.png,2,5,0,8,0.9241,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:28.png,dev:91.png,2,5,0,8,0.9183,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:28.png,dev:95.png,2,5,0,10,0.9215,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:28.png,dev:96.png,2,5,0,10,0.9126,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:288.png,dev:543.png,14,26,0,10,0.9309,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:29.png,dev:83.png,2,5,0,10,0.9216,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:29.png,dev:86.png,2,5,0,8,0.928,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:29.png,dev:87.png,2,5,0,10,0.9376,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:29.png,dev:88.png,2,5,0,10,0.9248,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:29.png,dev:90.png,2,5,0,4,0.9414,different scene,viewed
+dev:29.png,dev:91.png,2,5,0,6,0.9367,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:29.png,dev:95.png,2,5,0,10,0.9379,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:29.png,dev:96.png,2,5,0,8,0.9308,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:29.png,CVC-ClinicDB:89.png,2,5,0,8,0.9423,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:30.png,dev:86.png,2,5,0,10,0.9179,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:30.png,dev:90.png,2,5,0,10,0.9313,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:346.png,dev:605.png,17,29,0,10,0.9223,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:36.png,dev:444.png,2,21,0,6,0.9175,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:36.png,dev:71.png,2,4,0,10,0.9062,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:36.png,dev:83.png,2,5,0,10,0.9227,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:36.png,dev:84.png,2,5,0,10,0.9314,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:36.png,dev:85.png,2,5,0,8,0.9392,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:36.png,dev:86.png,2,5,0,10,0.9139,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:36.png,dev:87.png,2,5,0,8,0.937,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:36.png,dev:90.png,2,5,0,6,0.9315,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:36.png,dev:91.png,2,5,0,8,0.9295,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:36.png,CVC-ClinicDB:89.png,2,5,0,8,0.9326,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:360.png,CVC-ColonDB:276.png,17,,0,4,0.8133,different scene,viewed
+dev:360.png,CVC-ColonDB:289.png,17,,0,4,0.8133,different scene,viewed
+dev:360.png,CVC-ColonDB:296.png,17,,0,4,0.8133,different scene,viewed
+dev:361.png,CVC-ColonDB:276.png,17,,0,4,0.8021,different scene,viewed
+dev:361.png,CVC-ColonDB:289.png,17,,0,4,0.8021,different scene,viewed
+dev:361.png,CVC-ColonDB:296.png,17,,0,4,0.8021,different scene,viewed
+dev:370.png,dev:564.png,18,27,0,8,0.904,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:371.png,dev:564.png,18,27,0,8,0.9005,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:372.png,dev:462.png,18,22,6,4,0.6363,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:372.png,dev:48.png,18,2,1,4,0.8386,different scene,viewed
+dev:373.png,dev:557.png,18,27,0,10,0.9022,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:373.png,dev:87.png,18,5,1,10,0.9004,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:373.png,CVC-ClinicDB:555.png,18,27,0,10,0.9011,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:377.png,dev:564.png,18,27,0,10,0.9003,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:379.png,dev:556.png,18,27,0,10,0.9048,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:38.png,dev:444.png,2,21,0,10,0.905,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:38.png,dev:86.png,2,5,0,10,0.924,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:38.png,dev:90.png,2,5,0,10,0.939,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:38.png,dev:92.png,2,5,0,6,0.9009,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:380.png,dev:556.png,18,27,0,10,0.9042,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:382.png,dev:564.png,18,27,0,10,0.9008,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:383.png,dev:564.png,18,27,0,8,0.9006,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:39.png,dev:444.png,2,21,0,10,0.9036,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:39.png,dev:83.png,2,5,0,10,0.9193,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:39.png,dev:87.png,2,5,0,10,0.93,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:39.png,dev:90.png,2,5,0,8,0.9284,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:39.png,dev:91.png,2,5,0,10,0.9257,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:39.png,dev:96.png,2,5,0,10,0.9254,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:40.png,dev:90.png,2,5,0,10,0.9067,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:40.png,dev:96.png,2,5,0,10,0.9008,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:41.png,dev:444.png,2,21,0,8,0.9056,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:41.png,dev:83.png,2,5,0,10,0.9143,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:41.png,dev:86.png,2,5,0,8,0.9041,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:41.png,dev:90.png,2,5,0,6,0.9177,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:41.png,dev:91.png,2,5,0,8,0.9134,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:41.png,dev:96.png,2,5,0,10,0.9124,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:41.png,CVC-ClinicDB:89.png,2,5,0,10,0.923,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:43.png,dev:444.png,2,21,0,8,0.9048,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:43.png,dev:85.png,2,5,0,10,0.9374,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:43.png,dev:90.png,2,5,0,10,0.9268,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:44.png,dev:445.png,2,21,0,10,0.9015,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:44.png,dev:90.png,2,5,0,10,0.9163,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:443.png,CVC-ClinicDB:42.png,21,2,0,10,0.9142,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:449.png,CVC-ClinicDB:205.png,22,10,0,10,0.9402,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:450.png,CVC-ClinicDB:205.png,22,10,0,10,0.9352,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:452.png,CVC-ClinicDB:119.png,22,6,0,6,0.9426,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:455.png,CVC-ClinicDB:205.png,22,10,0,8,0.9376,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:456.png,CVC-ClinicDB:205.png,22,10,0,8,0.9362,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:46.png,dev:54.png,2,3,1,8,0.9242,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:46.png,dev:55.png,2,3,1,10,0.923,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:462.png,CVC-ClinicDB:119.png,22,6,0,10,0.9371,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:462.png,CVC-ClinicDB:205.png,22,10,0,10,0.9364,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:463.png,CVC-ClinicDB:205.png,22,10,0,10,0.9322,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:466.png,CVC-ClinicDB:119.png,22,6,0,10,0.916,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:466.png,CVC-ClinicDB:205.png,22,10,0,6,0.9512,different scene,viewed
+dev:47.png,CVC-ClinicDB:163.png,2,8,0,10,0.9285,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:475.png,dev:536.png,23,26,0,10,0.9281,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:48.png,dev:51.png,2,3,1,6,0.9209,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:48.png,dev:53.png,2,3,1,8,0.9382,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:48.png,dev:532.png,2,26,1,6,0.9022,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:48.png,dev:54.png,2,3,1,10,0.9329,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:48.png,dev:55.png,2,3,1,10,0.9356,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:48.png,CVC-ClinicDB:163.png,2,8,0,8,0.9285,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:51.png,dev:605.png,3,29,1,4,0.784,different scene,viewed
+dev:51.png,CVC-ClinicDB:50.png,3,2,1,8,0.9169,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:519.png,dev:72.png,25,4,0,10,0.9001,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:522.png,dev:563.png,25,27,0,10,0.9051,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:522.png,CVC-ClinicDB:179.png,25,9,0,10,0.9122,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:53.png,CVC-ClinicDB:163.png,3,8,1,10,0.9049,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:53.png,CVC-ClinicDB:50.png,3,2,1,10,0.9254,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:54.png,CVC-ClinicDB:50.png,3,2,1,8,0.9306,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:541.png,CVC-ClinicDB:555.png,26,27,0,10,0.9004,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:544.png,CVC-ClinicDB:287.png,26,14,0,10,0.9245,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:55.png,CVC-ClinicDB:50.png,3,2,1,8,0.9295,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:552.png,CVC-ClinicDB:134.png,27,7,0,10,0.9179,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:556.png,CVC-ClinicDB:134.png,27,7,0,10,0.9166,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:558.png,CVC-ClinicDB:134.png,27,7,0,10,0.92,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:564.png,CVC-ClinicDB:181.png,27,9,0,10,0.9244,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:577.png,CVC-ColonDB:13.png,28,,4,4,0.792,different scene,viewed
+dev:593.png,dev:74.png,29,4,0,10,0.9021,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:610.png,dev:74.png,29,4,0,8,0.9167,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:86.png,CVC-ClinicDB:31.png,5,2,0,10,0.9143,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:90.png,CVC-ClinicDB:31.png,5,2,0,8,0.9232,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:91.png,CVC-ClinicDB:31.png,5,2,0,10,0.9191,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:96.png,CVC-ClinicDB:31.png,5,2,0,10,0.9147,different scene,not viewed: CVC-ClinicDB frames of different sequences; all viewed pairs of this kind showed different polyps
+dev:cju0tl3uz8blh0993wxvn7ly3.png,dev:cju2hugv9vget0799hhk7ksvg.png,,,0,8,0.9341,different scene,viewed
+dev:cju0tl3uz8blh0993wxvn7ly3.png,Kvasir:cju88vx2uoocy075531lc63n3.png,,,0,8,0.9015,different scene,viewed
+dev:cju13cgqmnhwn0988yrainhcp.png,dev:cju8c1a0ws7o208181c6lbsom.png,,,0,4,0.8371,different scene,viewed
+dev:cju1b0y2e396p08558ois175d.png,dev:cju83kxitjv340987z09m0ezy.png,,,0,10,0.9092,different scene,viewed
+dev:cju1cu1u2474n0878tt7v4tdr.png,dev:cju1dhfok4mhe0878jlgrag0h.png,,,0,10,0.9017,different scene,viewed
+dev:cju1dhfok4mhe0878jlgrag0h.png,dev:cju5thdbrjp1108715xdfx356.png,,,0,10,0.9079,different scene,viewed
+dev:cju1hhj6mxfp90835n3wofrap.png,dev:cju3x9lttikfb0818a0g104zn.png,,,0,6,0.9586,same scene,viewed
+dev:cju2nd7l7z98o0799gfjvyfmw.png,dev:cju40poe4kt9s0755f9cnm3h5.png,,,0,10,0.9174,different scene,viewed
+dev:cju2nqapmzvk20801f9us40dx.png,dev:cju45qbf3n9sa0987oonbkly9.png,,,0,10,0.9081,different scene,viewed
+dev:cju2pmhtr17a00855cvpelzb0.png,dev:cju7agj961l2r0818z29iq8yn.png,,,3,8,0.9032,different scene,viewed
+dev:cju2zo0fwzv580988qlijd2xa.png,dev:cju7b1ygu1msd0801hywhy0mc.png,,,0,10,0.9163,different scene,viewed
+dev:cju30525w04r10835ygp257sb.png,dev:cju324q101fhe08350wae9cif.png,,,0,10,0.9154,different scene,viewed
+dev:cju30bmab08bi0835mvlr6e0r.png,dev:cju77k828z46w0871r0avuoo9.png,,,0,0,0.9998,same scene,viewed
+dev:cju35ldepdtlm0801yv79y8vu.png,dev:cju45qbf3n9sa0987oonbkly9.png,,,0,10,0.9083,different scene,viewed
+dev:cju3umoh1geet0817cmpef5am.png,dev:cju7cp6dw244p0818gncdol4m.png,,,0,6,0.9016,different scene,viewed
+dev:cju3v664kh0px0818y4y7wolf.png,dev:cju8c82iosagu0817l74s4m5g.png,,,0,10,0.9081,different scene,viewed
+dev:cju3xhpvvimda0987ygrpzni2.png,dev:cju5bf6hxa6m50817rbwettgu.png,,,0,6,0.9307,same scene,viewed
+dev:cju418rckl3ur08012psrx1r1.png,dev:cju8bi8q7rlmn0871abc5ch8k.png,,,0,10,0.9157,different scene,viewed
+dev:cju43mkj9m8wb0871qiadahub.png,dev:cju85citjlnfm0755i4rk5tqj.png,,,0,10,0.9273,different scene,viewed
+dev:cju5enq1tcn1i0755hnkon787.png,dev:cju8bn7m2rmm70817hgxpb1uq.png,,,0,10,0.9138,same scene,viewed
+dev:cju5fydrud94708507vo6oy21.png,dev:cju7avvi51iox0817ym55y6tt.png,,,0,6,0.9873,same scene,viewed
+dev:cju5uget8krjy0818kvywd0zu.png,dev:cju7dz5yy2i7z0801ausi7rna.png,,,0,10,0.9159,different scene,viewed
+dev:cju5y84q3mdv50817eyp82xf3.png,dev:cju6v5ilsv8hk0850rb5sgh6o.png,,,0,10,0.9067,different scene,viewed
+dev:cju6v5ilsv8hk0850rb5sgh6o.png,dev:cju7agj961l2r0818z29iq8yn.png,,,0,10,0.9041,different scene,viewed
+dev:cju76lsehyia10987u54vn8rb.png,dev:cju772304yw5t0818vbw8kkjf.png,,,0,0,0.9999,same scene,viewed
+dev:cju7agj961l2r0818z29iq8yn.png,Kvasir:cju88t4fvokxf07558ymyh281.png,,,0,8,0.911,different scene,viewed
+dev:cju7cue9b232j0801qdzk1ykj.png,dev:cju7fob3x301u0755x985pmmq.png,,,0,4,0.8282,different scene,viewed
+dev:cju83kxitjv340987z09m0ezy.png,dev:cju8c1a0ws7o208181c6lbsom.png,,,0,4,0.8698,different scene,viewed
+dev:cju886ryxnsl50801r93jai7q.png,dev:cju8amfdtqi4x09871tygrgqe.png,,,0,0,0.9999,same scene,viewed
+dev:cju8c5223s8j80850b4kealt4.png,dev:cju8dpa89u6l80818dj6lldh9.png,,,0,2,0.7678,different scene,viewed

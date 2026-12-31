@@ -1,4 +1,5 @@
 import os
+import numpy as np
 from PIL import Image
 import torch
 from torch.utils.data import Dataset, DataLoader
@@ -6,9 +7,10 @@ import torchvision.transforms as transforms
 from utils.augmentation import PolypAugmentation
 
 class PolypDataset(Dataset):
-    def __init__(self, image_root: str, gt_root: str, trainsize: int = 352, is_train: bool = True):
+    def __init__(self, image_root: str, gt_root: str, trainsize: int = 352, is_train: bool = True, cache: bool = False):
         self.trainsize = trainsize
         self.is_train = is_train
+        self.cache = None
 
         valid_exts = ('.png', '.jpg', '.jpeg', '.bmp', '.tif', '.tiff')
         img_files = sorted([f for f in os.listdir(image_root) if f.lower().endswith(valid_exts)])
@@ -44,15 +46,21 @@ class PolypDataset(Dataset):
             transforms.Resize((self.trainsize, self.trainsize), interpolation=transforms.InterpolationMode.NEAREST),
             transforms.ToTensor()
         ])
+        if cache:
+            self.cache = [(np.asarray(self._read(i, 0)), np.asarray(self._read(i, 1))) for i in range(self.size)]
 
     def __len__(self) -> int:
         return self.size
 
+    def _read(self, index: int, mask: int):
+        with open((self.gts if mask else self.images)[index], 'rb') as f:
+            return Image.open(f).convert('L' if mask else 'RGB')
+
     def __getitem__(self, index: int):
-        with open(self.images[index], 'rb') as f:
-            image = Image.open(f).convert('RGB')
-        with open(self.gts[index], 'rb') as f:
-            gt = Image.open(f).convert('L')
+        if self.cache is not None:
+            image, gt = (Image.fromarray(a) for a in self.cache[index])
+        else:
+            image, gt = self._read(index, 0), self._read(index, 1)
 
         if self.is_train and self.aug:
             image, gt = self.aug(image, gt)

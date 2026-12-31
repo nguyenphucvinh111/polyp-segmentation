@@ -36,6 +36,20 @@ def precision_recall_specificity(pred: np.ndarray, gt: np.ndarray, smooth: float
     specificity = (tn + smooth) / (tn + fp + smooth)
     return float(precision), float(recall), float(specificity)
 
+def boundary_f1(pred: np.ndarray, gt: np.ndarray, tolerance: float = None) -> float:
+    pred, gt = np.asarray(pred, bool), np.asarray(gt, bool)
+    if tolerance is None:
+        tolerance = max(1.0, 0.0075 * float(np.hypot(*gt.shape)))
+    edge = lambda m: m & ~scipy.ndimage.binary_erosion(m, structure=np.ones((3, 3), bool), border_value=0)
+    pe, ge = edge(pred), edge(gt)
+    if not pe.any() and not ge.any():
+        return 1.0
+    if not pe.any() or not ge.any():
+        return 0.0
+    precision = float((scipy.ndimage.distance_transform_edt(~ge)[pe] <= tolerance).mean())
+    recall = float((scipy.ndimage.distance_transform_edt(~pe)[ge] <= tolerance).mean())
+    return 0.0 if precision + recall == 0 else 2 * precision * recall / (precision + recall)
+
 def hd95_score(pred: np.ndarray, gt: np.ndarray) -> float:
     if not HAS_SCIPY:
         return float('nan')

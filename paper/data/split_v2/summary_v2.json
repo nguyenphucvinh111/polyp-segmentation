@@ -1,0 +1,124 @@
+{
+  "thresholds": {
+    "candidate": {
+      "hash": 10,
+      "correlation": 0.9,
+      "hash_only": 4
+    },
+    "audit": {
+      "hash": 10,
+      "correlation": 0.95
+    },
+    "consecutive_frame_correlation": 0.4,
+    "validation_share": 0.1,
+    "seed": 42
+  },
+  "clinicdb_sequence_ends": [
+    25,
+    50,
+    67,
+    78,
+    103,
+    126,
+    151,
+    177,
+    199,
+    205,
+    227,
+    252,
+    277,
+    297,
+    317,
+    342,
+    363,
+    383,
+    408,
+    428,
+    447,
+    466,
+    478,
+    503,
+    528,
+    546,
+    571,
+    591,
+    612
+  ],
+  "candidate_pairs": 369,
+  "accepted_pairs": 7,
+  "development": {
+    "images": 1450,
+    "groups": 922,
+    "group_size_counts": {
+      "1": 886,
+      "2": 7,
+      "5": 1,
+      "10": 1,
+      "11": 1,
+      "13": 1,
+      "16": 3,
+      "18": 4,
+      "19": 3,
+      "20": 1,
+      "21": 3,
+      "22": 6,
+      "23": 2,
+      "24": 2,
+      "25": 1
+    },
+    "train_CVC-ClinicDB": 485,
+    "train_Kvasir-SEG": 810,
+    "validation_CVC-ClinicDB": 65,
+    "validation_Kvasir-SEG": 90,
+    "validation_groups": [
+      "C08",
+      "C17",
+      "C25"
+    ]
+  },
+  "overlap_old_split": {
+    "validation_images": 145,
+    "meeting_audit_criteria_with_training": 36,
+    "sharing_clinicdb_sequence_with_training": 61,
+    "sharing_any_group_with_training": 62
+  },
+  "overlap_new_split": {
+    "validation_images": 155,
+    "meeting_audit_criteria_with_training": 0,
+    "sharing_clinicdb_sequence_with_training": 0,
+    "sharing_any_group_with_training": 0
+  },
+  "test": {
+    "CVC-300": {
+      "images": 60,
+      "strict": 60,
+      "clusters": 1
+    },
+    "CVC-ClinicDB": {
+      "images": 62,
+      "strict": 0,
+      "clusters": 26
+    },
+    "CVC-ColonDB": {
+      "images": 380,
+      "strict": 320,
+      "clusters": 10
+    },
+    "ETIS-LaribPolypDB": {
+      "images": 196,
+      "strict": 196,
+      "clusters": 28
+    },
+    "Kvasir": {
+      "images": 100,
+      "strict": 100,
+      "clusters": 100
+    }
+  },
+  "sha256": {
+    "development_split_v2.csv": "c9068775514801cbb6f5fa459a764c84e04ab59656bf99ed6578c99b7dc36e0f",
+    "test_split_v2.csv": "0926a8efc880e7231e626b88fc4c7f524d1b8f664bc1905910adc2e9ed0d87af",
+    "candidate_pairs_v2.csv": "7d0861d0ff74a68390f976304a14dc6ae8ad567718840a03f9c65c67e5611b50",
+    "review_decisions.csv": "7eb2d90085a0929fce23525c2fc9514335ff1356164a9f2085b16b2646a0ebd5"
+  }
+}

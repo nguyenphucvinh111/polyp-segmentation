@@ -63,6 +63,7 @@ def main():
 
         print(f"[Test] Running dataset evaluation (TTA={args.tta}) and saving masks to '{results_dir}'...")
         results = evaluator.evaluate_all(save_results_dir=results_dir, use_tta=args.tta)
+        evaluator.save_per_image(os.path.join(results_dir, 'per_image.csv'))
 
         evaluator.print_table(results, efficiency=efficiency, model_name=args.model)
         evaluator.save_csv(results, path=os.path.join(results_dir, 'metrics.csv'), efficiency=efficiency)
