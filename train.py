@@ -201,11 +201,13 @@ def train_single_run(args) -> dict:
 
     last_backup, copied = time.monotonic(), start_epoch - 1
     for epoch in range(start_epoch, args.epochs + 1):
+        started = time.monotonic()
         train_stats = trainer.train_one_epoch(train_loader, epoch)
         val_metrics = trainer.validate(val_loader, val_evaluator)
         logger.log(epoch, train_stats, val_metrics)
         checkpointer.save(model, optimizer, epoch, val_metrics,
                           training_state=trainer.training_state_dict())
+        print(f"[Time] Epoch {epoch}: {time.monotonic() - started:.1f} s (training, validation and checkpoint)")
         if args.backup_dir and time.monotonic() - last_backup >= args.backup_minutes * 60:
             backup_run(args.backup_dir, checkpointer, logger)
             last_backup, copied = time.monotonic(), epoch

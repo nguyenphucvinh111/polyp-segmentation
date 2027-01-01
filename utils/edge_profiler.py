@@ -49,6 +49,12 @@ class EdgeProfiler:
             print(f"[Profiler] Warning: Failed to calculate FLOPs via thop ({e})")
             return float('nan')
 
+    def timed_model(self) -> nn.Module:
+        """The module whose speed is measured. A model with export() (the E(2)-U-Net) is timed as the plain PyTorch
+        network it exports to, which gives the same outputs without the e2cnn wrappers; its parameters and FLOPs are
+        still counted on the model itself."""
+        return self.model.export() if hasattr(self.model, 'export') else self.model
+
     def measure_gpu_latency(self, warmup: int = 25, runs: int = 75) -> dict:
         if not torch.cuda.is_available():
             return {
@@ -59,13 +65,13 @@ class EdgeProfiler:
             }
 
         gpu_device = torch.device('cuda')
-        self.model.to(gpu_device)
-        self.model.eval()
+        model = self.timed_model().to(gpu_device)
+        model.eval()
         dummy_input = torch.randn(1, 3, self.testsize, self.testsize, device=gpu_device)
 
         with torch.no_grad():
             for _ in range(warmup):
-                _ = self.model(dummy_input)
+                _ = model(dummy_input)
             torch.cuda.synchronize()
 
         torch.cuda.reset_peak_memory_stats(gpu_device)
@@ -77,7 +83,7 @@ class EdgeProfiler:
         with torch.no_grad():
             for _ in range(runs):
                 start_event.record()
-                _ = self.model(dummy_input)
+                _ = model(dummy_input)
                 end_event.record()
                 torch.cuda.synchronize()
                 timings.append(start_event.elapsed_time(end_event))
@@ -99,19 +105,19 @@ class EdgeProfiler:
         orig_threads = torch.get_num_threads()
         torch.set_num_threads(num_threads)
 
-        self.model.to('cpu')
-        self.model.eval()
+        model = self.timed_model().to('cpu')
+        model.eval()
         dummy_input = torch.randn(1, 3, self.testsize, self.testsize, device='cpu')
 
         with torch.inference_mode():
             for _ in range(warmup):
-                _ = self.model(dummy_input)
+                _ = model(dummy_input)
 
         timings = []
         with torch.inference_mode():
             for _ in range(runs):
                 t0 = time.perf_counter()
-                _ = self.model(dummy_input)
+                _ = model(dummy_input)
                 t1 = time.perf_counter()
                 timings.append((t1 - t0) * 1000.0)
 

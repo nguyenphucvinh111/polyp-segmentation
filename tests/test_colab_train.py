@@ -1,4 +1,5 @@
 import contextlib
+import importlib.util
 import io
 import os
 import tempfile
@@ -10,20 +11,23 @@ import colab_train as ct
 
 class PlanTest(unittest.TestCase):
     def test_plan(self):
-        self.assertEqual(sum(len(jobs) for jobs in ct.STAGES.values()), 107)
-        self.assertEqual(len(ct.PLANNED), 107)                          # run names are unique
-        self.assertEqual([len(ct.STAGES[s]) for s in ('1a', '1b', '1c', '4d', '6b')], [10, 9, 9, 7, 9])
+        self.assertEqual(sum(len(jobs) for jobs in ct.STAGES.values()), 110)
+        self.assertEqual(len(ct.PLANNED), 110)                          # run names are unique
+        self.assertEqual([len(ct.STAGES[s]) for s in ('1a', '1b', '1c', '4d', '5', '6b')], [10, 9, 9, 7, 3, 9])
 
     def test_every_planned_network_exists(self):
         from models import list_models
-        self.assertEqual({j['model'] for j in ct.PLANNED.values()} - set(list_models()), set())
+        missing = {j['model'] for j in ct.PLANNED.values()} - set(list_models())
+        if importlib.util.find_spec('e2cnn') is None:
+            missing.discard('e2unet')                                   # needs e2cnn, as in requirements.txt
+        self.assertEqual(missing, set())
 
     def test_one_network(self):
         jobs = ct.select(model='pranet:scratch', seeds=[43, 44])
         self.assertEqual([j['tag'] for j in jobs], ['v2_pranet_scratch_s43', 'v2_pranet_scratch_s44'])
         self.assertEqual({(j['model'], j['flags']) for j in jobs}, {('pranet', '--no_pretrained')})
         self.assertEqual(ct.label(model='pranet:scratch', seeds=[43, 44]), 'pranet_scratch_s43_s44')
-        self.assertEqual(len(ct.plain_networks([43, 44])), 14)
+        self.assertEqual(len(ct.plain_networks([43, 44])), 15)
 
     def test_runs_added_after_seeds_43_and_44(self):
         jobs = ct.select(model='polyporient_abl_perm', seeds=[42, 43, 44])
@@ -31,6 +35,10 @@ class PlanTest(unittest.TestCase):
         self.assertEqual({j['flags'] for j in jobs}, {''})
         for model in ('polyporient_abl_c2_wide', 'polyporient_abl_c4_wide'):
             self.assertEqual(len(ct.select(model=model, seeds=[42, 43, 44])), 3)
+        jobs = ct.select('5')
+        self.assertEqual([j['tag'] for j in jobs], [f'v2_e2unet_s{s}' for s in (42, 43, 44)])
+        self.assertEqual({j['flags'] for j in jobs}, {''})
+        self.assertEqual(ct.select(model='e2unet', seeds=[42, 43, 44]), jobs)
         jobs = ct.select('6b')
         self.assertEqual({j['model'] for j in jobs}, {'polyporient_abl_no_rr_wide'})
         self.assertEqual(jobs[0]['tag'], 'v2_polyporient_abl_no_rr_wide_f010_s42')

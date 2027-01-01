@@ -57,7 +57,9 @@ def job(model, seed, lr=None, fraction=None, extra=''):
 # The seeds were fixed before any run: 42, 43 and 44 for every repeated configuration, 45 and 46 in addition for
 # PolypOrient and its 4-orientation variant. Stages 4d (the scrambled-ring control, and seeds 43 and 44 of the
 # same-compute variants) and 6b were added on 1 January 2027, after the runs with seeds 43 and 44 of ten
-# configurations and before any run with seed 42.
+# configurations and before any run with seed 42. Stage 5, the E(2)-U-Net of Ghyselinck et al. with 8 orientations,
+# was added on the same day, before any run of it; if one of its epochs on a T4 takes more than 3 times as long as
+# one of PolypOrient, its 4-orientation version (e2unet_c4) replaces it in this stage before the first run counts.
 STAGES = {
     '1a': [job(m, 42) for m in CORE + ['polyporient_abl_c2', 'polyporient_abl_c4_wide']],
     '1b': [job(m, 43) for m in CORE + ['polyporient_abl_c2']],
@@ -69,6 +71,7 @@ STAGES = {
     '4c': [job(m, s, extra='--no_rot90') for s in (42, 43, 44) for m in ('polyporient', 'polyporient_abl_no_rr')],
     '4d': [job('polyporient_abl_perm', s) for s in (42, 43, 44)]
           + [job(m, s) for s in (43, 44) for m in ('polyporient_abl_c2_wide', 'polyporient_abl_c4_wide')],
+    '5': [job('e2unet', s) for s in (42, 43, 44)],
     '6': [job(m, s, fraction=f) for s in (42, 43, 44) for f in (0.1, 0.25, 0.5)
           for m in ('polyporient', 'polyporient_abl_no_rr')],
     '6b': [job('polyporient_abl_no_rr_wide', s, fraction=f) for s in (42, 43, 44) for f in (0.1, 0.25, 0.5)],

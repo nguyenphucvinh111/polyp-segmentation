@@ -9,5 +9,6 @@ tqdm
 tabulate
 thop
 timm
+e2cnn==0.2.3
 huggingface_hub
 requests
