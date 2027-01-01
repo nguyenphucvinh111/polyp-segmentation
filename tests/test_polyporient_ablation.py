@@ -8,8 +8,9 @@ from models import get_model, list_models
 list_models()
 
 from models.polyporient import OrientedConv, PolypOrient, orientation_tables
-from models.polyporient_ablation import (ABLATIONS, FULL, MATCHED_IND, PolypOrientAblation, RingConv, config,
-                                       named_kernels, ring_tables)
+from models.polyporient_ablation import (ABLATIONS, FULL, MATCHED_IND, PERM_RING, RING, PolypOrientAblation, RingConv,
+                                       config, named_kernels, ring_tables)
+from paper.scripts import choose_perm_ring
 from tests.test_polyporient import settle
 
 WIDE = {'no_rr_wide': 6_990_724, 'c4_wide': 1_747_684, 'c2_wide': 3_495_364}
@@ -98,10 +99,39 @@ class VariantTest(unittest.TestCase):
         for turn in range(4):
             self.assertTrue(torch.equal(kernel[:, turn], kernel[:, 0].rot90(turn, (-2, -1))))
 
+    def test_perm_is_the_full_model_with_a_scrambled_ring(self):
+        self.assertEqual(choose_perm_ring.choose(), (PERM_RING, 248))
+        self.assertEqual(choose_perm_ring.RING, RING)
+        self.assertFalse(choose_perm_ring.passes(RING))
+        full, full_state = built(lambda: PolypOrientAblation('full'))
+        perm, perm_state = built(lambda: PolypOrientAblation('perm'))
+        self.assertTrue(torch.equal(perm_state, full_state))
+        self.assertEqual(list(perm.state_dict()), list(full.state_dict()))
+        for key, value in full.state_dict().items():
+            self.assertTrue(torch.equal(perm.state_dict()[key], value), key)
+        import thop
+        x = torch.randn(1, 3, 128, 128)
+        cost = [thop.profile(model.eval(), inputs=(x,), custom_ops=model.profiling_custom_ops(), verbose=False)
+                for model in (full, perm)]
+        self.assertEqual(cost[0], cost[1])
+        torch.manual_seed(0)
+        layer = RingConv(3, 16, lift=True, turns=8, ring=PERM_RING)
+        kernel = layer.kernel().reshape(2, 8, 3, 3, 3)
+        base = kernel[:, 0]
+        self.assertTrue(torch.equal(base.flatten(-2), layer.weight.data))
+        grid = [base.rot90(turn, (-2, -1)) for turn in range(4)]
+        grid += [image.flip(-1) for image in grid]
+        for turn in range(1, 8):
+            copy = kernel[:, turn]
+            with self.subTest(turn=turn):
+                self.assertTrue(torch.equal(copy.flatten(-2).sort(-1).values, base.flatten(-2).sort(-1).values))
+                self.assertTrue(torch.equal(copy[..., 1, 1], base[..., 1, 1]))
+                self.assertFalse(any(torch.equal(copy, image) for image in grid))
+
     def test_rotation_invariance_comes_from_ring_rotation(self):
         x = torch.randn(1, 3, 128, 128)
         exact = {'full': (1, 2, 3), 'c4': (1, 2, 3), 'c4_wide': (1, 2, 3), 'c2': (2,), 'c2_wide': (2,),
-                 'no_fov': (1, 2, 3), 'no_rr': ()}
+                 'no_fov': (1, 2, 3), 'no_rr': (), 'perm': ()}
         for name, turns in exact.items():
             model = settle(PolypOrientAblation(name))
             with torch.no_grad(), self.subTest(name):
@@ -147,7 +177,7 @@ class VariantTest(unittest.TestCase):
 
     def test_profiler_counts_ring_convolutions(self):
         import thop
-        for name in ('c4', 'no_rr', 'full'):
+        for name in ('c4', 'no_rr', 'full', 'perm'):
             with self.subTest(name):
                 model, x = PolypOrientAblation(name).eval(), torch.randn(1, 3, 128, 128)
                 with torch.no_grad(), FlopCounterMode(display=False) as counter:

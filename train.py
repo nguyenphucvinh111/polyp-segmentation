@@ -199,7 +199,7 @@ def train_single_run(args) -> dict:
     print(f"[Init] Optimizer: {opt_name} | lr={args.lr}")
     print(f"\n[Train] Starting training from epoch {start_epoch} to {args.epochs}...")
 
-    last_backup = time.monotonic()
+    last_backup, copied = time.monotonic(), start_epoch - 1
     for epoch in range(start_epoch, args.epochs + 1):
         train_stats = trainer.train_one_epoch(train_loader, epoch)
         val_metrics = trainer.validate(val_loader, val_evaluator)
@@ -208,8 +208,12 @@ def train_single_run(args) -> dict:
                           training_state=trainer.training_state_dict())
         if args.backup_dir and time.monotonic() - last_backup >= args.backup_minutes * 60:
             backup_run(args.backup_dir, checkpointer, logger)
-            last_backup = time.monotonic()
+            last_backup, copied = time.monotonic(), epoch
             print(f"[Backup] Copied the state of epoch {epoch} to '{args.backup_dir}'.")
+    if args.backup_dir and copied < args.epochs:
+        # a session lost during the final test then resumes at the last epoch and only repeats the test
+        backup_run(args.backup_dir, checkpointer, logger)
+        print(f"[Backup] Copied the state of epoch {args.epochs} to '{args.backup_dir}' before the final test.")
 
     logger.close()
 
@@ -277,7 +281,8 @@ def main():
                         help='Do not write the predicted test masks')
     parser.add_argument('--backup_dir', type=str, default=None,
                         help='Folder that receives a copy of the log, the best weights and the last checkpoint '
-                             'every --backup_minutes minutes, to resume a run after a lost session')
+                             'every --backup_minutes minutes and after the last epoch, to resume a run after a '
+                             'lost session')
     parser.add_argument('--backup_minutes', type=float, default=30.0, help='Minutes between two copies')
     args = parser.parse_args()
     args.amp = not args.no_amp

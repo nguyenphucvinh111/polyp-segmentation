@@ -4,13 +4,14 @@
     python colab_train.py --stage 1b                            # every run of a stage
     python colab_train.py --stage 3a --model edanet_orig        # the runs of one network in a stage
 
-Training writes to the local disk of the runtime. Every --backup_minutes minutes, train.py copies the log, the
-best weights and the last checkpoint of the run to <drive>/runs/backup/<run>, so that a run interrupted by a
-disconnection continues from that copy when the same command is run again with the same Google account. The
-checkpoints of PraNet and U-Net take several hundred MB with the optimizer state, so these runs are not copied
-during training and restart after a disconnection. A finished run copies its logs, settings, test results and
-selected weights to <drive>/runs and is skipped afterwards. When every requested run is finished, the logs, test
-results and selected weights of these runs go to one file, <drive>/<label>.zip.
+Training writes to the local disk of the runtime. Every --backup_minutes minutes and once more after the last
+epoch, train.py copies the log, the best weights and the last checkpoint of the run to <drive>/runs/backup/<run>,
+so that a run interrupted by a disconnection continues from that copy when the same command is run again with the
+same Google account; a run lost during its final test then only repeats the test. For PraNet and U-Net such a copy
+takes about 0.5 GB, and Google Drive may keep the copies it replaces in its trash. A finished run copies its logs,
+settings, test results and selected weights to <drive>/runs, deletes its copy in <drive>/runs/backup and is skipped
+afterwards. When every requested run is finished, the logs, test results and selected weights of these runs go to
+one file, <drive>/<label>.zip.
 """
 import argparse
 import csv
@@ -33,7 +34,6 @@ OTHERS = ['unet', 'cmunext', 'fast_scnn', 'espnetv2_orig', 'enet_orig', 'nanonet
           'edanet_eq', 'polyporient_abl_c2_wide']
 TUNED = ['edanet_orig', 'mkunet', 'tinyunet', 'unet', 'egeunet_orig', 'malunet', 'dhrnet', 'polyporient']
 STEPS = 161                      # training steps per epoch with every training image (1,295 images, batch 8)
-NO_BACKUP = {'pranet', 'unet'}
 KEEP = ('epoch', 'model_name', 'model_architecture', 'state_dict', 'metrics')
 
 
@@ -55,7 +55,9 @@ def job(model, seed, lr=None, fraction=None, extra=''):
 
 
 # The seeds were fixed before any run: 42, 43 and 44 for every repeated configuration, 45 and 46 in addition for
-# PolypOrient and its 4-orientation variant.
+# PolypOrient and its 4-orientation variant. Stages 4d (the scrambled-ring control, and seeds 43 and 44 of the
+# same-compute variants) and 6b were added on 1 January 2027, after the runs with seeds 43 and 44 of ten
+# configurations and before any run with seed 42.
 STAGES = {
     '1a': [job(m, 42) for m in CORE + ['polyporient_abl_c2', 'polyporient_abl_c4_wide']],
     '1b': [job(m, 43) for m in CORE + ['polyporient_abl_c2']],
@@ -65,8 +67,11 @@ STAGES = {
     '4a': [job(m, s) for s in (45, 46) for m in ('polyporient', 'polyporient_abl_c4')],
     '4b': [job(m, s) for s in (43, 44) for m in ('polyporient_abl_no_aci', 'edanet_eq')],
     '4c': [job(m, s, extra='--no_rot90') for s in (42, 43, 44) for m in ('polyporient', 'polyporient_abl_no_rr')],
+    '4d': [job('polyporient_abl_perm', s) for s in (42, 43, 44)]
+          + [job(m, s) for s in (43, 44) for m in ('polyporient_abl_c2_wide', 'polyporient_abl_c4_wide')],
     '6': [job(m, s, fraction=f) for s in (42, 43, 44) for f in (0.1, 0.25, 0.5)
           for m in ('polyporient', 'polyporient_abl_no_rr')],
+    '6b': [job('polyporient_abl_no_rr_wide', s, fraction=f) for s in (42, 43, 44) for f in (0.1, 0.25, 0.5)],
 }
 PLANNED = {j['tag']: j for jobs in STAGES.values() for j in jobs}
 
@@ -195,9 +200,8 @@ class Runner:
         self.record_attempt(tag, resume)
         cmd = [sys.executable, 'train.py', '--model', j['model'], '--seed', str(j['seed']), '--run_name', tag,
                '--output_root', self.local, '--data_root', self.data, '--split', SPLIT, '--cache_images',
-               '--no_masks', '--no_periodic', *shlex.split(j['flags'])]
-        if j['model'] not in NO_BACKUP:
-            cmd += ['--backup_dir', f'{self.output}/backup/{tag}', '--backup_minutes', f'{self.backup_minutes:g}']
+               '--no_masks', '--no_periodic', *shlex.split(j['flags']),
+               '--backup_dir', f'{self.output}/backup/{tag}', '--backup_minutes', f'{self.backup_minutes:g}']
         if resume:
             cmd += ['--resume', resume]
         cmd += shlex.split(self.test_args)

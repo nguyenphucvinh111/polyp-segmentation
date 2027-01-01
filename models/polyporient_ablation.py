@@ -32,13 +32,19 @@ ABLATIONS = {
     'default_gain10': ('ACI -> PyTorch default initialisation, head gain 10 kept', dict(init='default')),
     'sigma_0p001': ('ACI standard deviation 0.003 -> 0.001', dict(sigma=0.001)),
     'sigma_0p01': ('ACI standard deviation 0.003 -> 0.01', dict(sigma=0.01)),
+    'perm': ('ring of the 8 border taps -> a fixed scrambled 8-cycle (same parameters, compute and sharing, '
+             'but the 8 copies of a kernel are no longer rotations of each other)', dict(conv='perm')),
 }
+
+# Border taps of a 3x3 kernel (row-major cells 0-8, 4 is the centre) in 45-degree steps, and the scrambled cycle of
+# the perm control, chosen before any run of it by paper/scripts/choose_perm_ring.py.
+RING = [5, 2, 1, 0, 3, 6, 7, 8]
+PERM_RING = [5, 1, 3, 2, 6, 8, 0, 7]
 
 def config(name):
     return {**FULL, **ABLATIONS[name][1]}
 
-def ring_tables(turns):
-    ring = [5, 2, 1, 0, 3, 6, 7, 8]
+def ring_tables(turns, ring=RING):
     step = 8 // turns
     turn = torch.arange(turns)
     relative = (turn[None] - turn[:, None]) % turns
@@ -49,9 +55,9 @@ def ring_tables(turns):
     return relative, position
 
 class RingConv(SharedKernelConv):
-    def __init__(self, i, o, k=3, lift=False, turns=4):
+    def __init__(self, i, o, k=3, lift=False, turns=4, ring=RING):
         super().__init__()
-        relative, position = ring_tables(turns)
+        relative, position = ring_tables(turns, ring)
         if k == 1:
             position = torch.zeros(turns, 1, dtype=torch.long)
         index = position[:, None] if lift else relative[..., None] * k * k + position[:, None]
@@ -118,6 +124,10 @@ class PolypOrientAblation(nn.Module):
             turns = int(cfg['conv'][1])
             conv = partial(RingConv, turns=turns)
             project, lift = partial(RingConv, k=1, turns=turns), partial(RingConv, lift=True, turns=turns)
+        elif cfg['conv'] == 'perm':
+            turns = 8
+            conv = partial(RingConv, turns=8, ring=PERM_RING)
+            project, lift = partial(conv, k=1), partial(conv, lift=True)
         else:
             conv, project, lift, turns = ConvBN, partial(ConvBN, k=1), ConvBN, 1
         block = partial(Residual, conv)
